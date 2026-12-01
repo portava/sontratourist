@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://portava.github.io/sontratourist/sitemap.xml
