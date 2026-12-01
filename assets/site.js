@@ -1271,14 +1271,17 @@ function wikiPhoto(k){
   }
   return wikiCache[k];
 }
-function setLmImg(img, k){
+/* small = true for the 96 px stop thumbnails: use ~320 px photos instead of ~960 px */
+function setLmImg(img, k, small = false){
   const L = LMI[k] || {};
   img.dataset.fb = "own"; img.dataset.k = k;
   if (!img.getAttribute("src")) img.src = PLACEHOLDER;
   wikiPhoto(k).then(w => {
     if (img.dataset.k !== k) return;
     const own = OWN_PHOTOS[k] && BASE + "assets/photos/own/" + OWN_PHOTOS[k];
-    const list = [own, w && w.big, w && w.orig, w && w.small, L.photo, PLACEHOLDER].filter(Boolean);
+    const smallUns = u => u && u.includes("images.unsplash.com") ? u.replace(/([?&])w=\d+/, "$1w=240") : u;
+    const list = (small ? [own, w && w.small, w && w.big, smallUns(L.photo), PLACEHOLDER]
+                        : [own, w && w.big, w && w.orig, w && w.small, L.photo, PLACEHOLDER]).filter(Boolean);
     let i = 0;
     img.onerror = () => { if (++i < list.length) img.src = list[i]; };
     img.src = list[0];
@@ -1373,7 +1376,7 @@ const CAR = `<ellipse class="car-shadow" cx="1" cy="2" rx="17" ry="10"/><rect cl
 function runMap2D(root, keys){
   const svg = root.querySelector(".map"), now = root.querySelector(".now"), list = root.querySelector(".stops"), box = root.querySelector(".mapbox");
   keys.forEach(wikiPhoto);
-  root.querySelectorAll(".sthumb").forEach(im => setLmImg(im, im.dataset.lm));
+  root.querySelectorAll(".sthumb").forEach(im => setLmImg(im, im.dataset.lm, true));
   const { pts, lens } = drawMap(svg, keys);
   const trail = svg.querySelector(".trail"), car = svg.querySelector(".car"), halo = svg.querySelector(".halo");
   const marks = [...svg.querySelectorAll(".mk")], items = list ? [...list.children] : [];
