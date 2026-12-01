@@ -136,6 +136,7 @@ window.I18N = {
 "ui.quote": "Price on request",
 "ui.quoteFare": "Fare confirmed by message",
 "ui.approx": "Approximate map",
+"ui.map3d": "Real roads, satellite imagery and 3D terrain. Drag to look around.",
 "ui.allTours": "All tours",
 "ui.more": "More tours",
 "ui.allRoutes": "All private car routes",
@@ -340,6 +341,7 @@ window.I18N = {
 "ui.quote": "Liên hệ báo giá",
 "ui.quoteFare": "Giá xác nhận qua tin nhắn",
 "ui.approx": "Bản đồ minh họa",
+"ui.map3d": "Đường thực tế, ảnh vệ tinh và địa hình 3D. Kéo để xem xung quanh.",
 "ui.allTours": "Tất cả tour",
 "ui.more": "Tour khác",
 "ui.allRoutes": "Tất cả tuyến xe riêng",
@@ -544,6 +546,7 @@ window.I18N = {
 "ui.quote": "价格面议",
 "ui.quoteFare": "价格通过消息确认",
 "ui.approx": "示意地图",
+"ui.map3d": "真实道路、卫星影像和3D地形。拖动可环顾四周。",
 "ui.allTours": "全部行程",
 "ui.more": "更多行程",
 "ui.allRoutes": "全部专车路线",
@@ -748,6 +751,7 @@ window.I18N = {
 "ui.quote": "Цена по запросу",
 "ui.quoteFare": "Цена подтверждается в сообщении",
 "ui.approx": "Схематичная карта",
+"ui.map3d": "Реальные дороги, спутниковые снимки и 3D-рельеф. Перетащите, чтобы осмотреться.",
 "ui.allTours": "Все туры",
 "ui.more": "Другие туры",
 "ui.allRoutes": "Все маршруты трансфера",
@@ -952,6 +956,7 @@ window.I18N = {
 "ui.quote": "가격 문의",
 "ui.quoteFare": "요금은 메시지로 확정",
 "ui.approx": "약도",
+"ui.map3d": "실제 도로, 위성 사진, 3D 지형. 드래그해서 둘러보세요.",
 "ui.allTours": "전체 투어",
 "ui.more": "다른 투어",
 "ui.allRoutes": "전체 전용 차량 노선",
@@ -1310,7 +1315,7 @@ function drawMap(svg, keys){
 }
 
 const CAR = `<ellipse class="car-shadow" cx="1" cy="2" rx="17" ry="10"/><rect class="car-wheel" x="-11" y="-10" width="7" height="3.4" rx="1.4"/><rect class="car-wheel" x="5" y="-10" width="7" height="3.4" rx="1.4"/><rect class="car-wheel" x="-11" y="6.6" width="7" height="3.4" rx="1.4"/><rect class="car-wheel" x="5" y="6.6" width="7" height="3.4" rx="1.4"/><rect class="car-body" x="-15" y="-8" width="30" height="16" rx="5.5"/><path class="car-glass" d="M3.2,-6.2 L8.6,-5 Q10.2,0 8.6,5 L3.2,6.2 Z"/><path class="car-glass" d="M-11.6,-5.4 L-8.4,-6.2 L-8.4,6.2 L-11.6,5.4 Z"/><rect class="car-roof" x="-7.4" y="-6.2" width="10" height="12.4" rx="2"/><rect class="car-light" x="13.2" y="-6.4" width="1.6" height="3.2" rx=".8"/><rect class="car-light" x="13.2" y="3.2" width="1.6" height="3.2" rx=".8"/>`;
-function runMap(root, keys){
+function runMap2D(root, keys){
   const svg = root.querySelector(".map"), now = root.querySelector(".now"), list = root.querySelector(".stops"), box = root.querySelector(".mapbox");
   keys.forEach(wikiPhoto);
   root.querySelectorAll(".sthumb").forEach(im => setLmImg(im, im.dataset.lm));
@@ -1385,6 +1390,238 @@ function runMap(root, keys){
   };
   replay.onclick = start;
   start();
+}
+
+/* ---- Real-world 3D itinerary map ----
+   Satellite photos (Esri World Imagery), 3D terrain (Terrarium elevation tiles on AWS),
+   place names (CARTO), and the real driving roads between stops (assets/roads.json,
+   worked out once from OpenStreetMap with the OSRM route planner).
+   Needs WebGL; otherwise the flat map above is used. */
+const ML_VER = "4.7.1";
+const ML_JS = `https://unpkg.com/maplibre-gl@${ML_VER}/dist/maplibre-gl.js`;
+const ML_CSS = `https://unpkg.com/maplibre-gl@${ML_VER}/dist/maplibre-gl.css`;
+const CARTO_KEY = "cb1_5jc8_1_f7c4ef310779fc72287dd1dd";
+const ROADS_URL = (() => { const el = document.querySelector('script[src*="assets/site.js"]'); return new URL("roads.json", el ? el.src : location.href).href; })();
+let mlPromise = null, roadsPromise = null;
+function loadML(){
+  if (window.maplibregl) return Promise.resolve(window.maplibregl);
+  if (!mlPromise) mlPromise = new Promise((res, rej) => {
+    const l = document.createElement("link"); l.rel = "stylesheet"; l.href = ML_CSS; document.head.appendChild(l);
+    const sc = document.createElement("script"); sc.src = ML_JS; sc.async = true;
+    sc.onload = () => window.maplibregl ? res(window.maplibregl) : rej(new Error("maplibre missing"));
+    sc.onerror = () => { mlPromise = null; rej(new Error("maplibre failed to load")); };
+    document.head.appendChild(sc);
+  });
+  return mlPromise;
+}
+function loadRoads(){
+  if (!roadsPromise) roadsPromise = fetch(ROADS_URL).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+  return roadsPromise;
+}
+function hasWebGL(){
+  try { const c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl"))); } catch (e) { return false; }
+}
+const RAD = Math.PI / 180;
+const geoDist = (a, b) => { const dLa = (b[1]-a[1])*RAD, dLo = (b[0]-a[0])*RAD, h = Math.sin(dLa/2)**2 + Math.cos(a[1]*RAD)*Math.cos(b[1]*RAD)*Math.sin(dLo/2)**2; return 12742000 * Math.asin(Math.sqrt(h)); };
+const geoBearing = (a, b) => { const y = Math.sin((b[0]-a[0])*RAD)*Math.cos(b[1]*RAD), x = Math.cos(a[1]*RAD)*Math.sin(b[1]*RAD) - Math.sin(a[1]*RAD)*Math.cos(b[1]*RAD)*Math.cos((b[0]-a[0])*RAD); return (Math.atan2(y, x)/RAD + 360) % 360; };
+const angLerp = (a, b, t) => { const d = ((b - a + 540) % 360) - 180; return a + d * t; };
+
+/* Join the stops into one path along real roads: coords [lng,lat], cumulative metres, travel mode per point */
+function buildPath(keys, roads){
+  const ll = k => [LM[k][1], LM[k][0]];
+  const C = [ll(keys[0])], M = ["road"], stopAt = [0], special = [];
+  for (let i = 1; i < keys.length; i++){
+    const parts = roads[keys[i-1] + ">" + keys[i]] || [["road", [ll(keys[i-1]), ll(keys[i])]]];
+    parts.forEach(([mode, cs]) => {
+      if (mode !== "road") special.push({ type:"Feature", properties:{ mode }, geometry:{ type:"LineString", coordinates: cs } });
+      M[M.length - 1] = mode;
+      cs.slice(1).forEach(c => { C.push(c); M.push(mode); });
+    });
+    C[C.length - 1] = ll(keys[i]); stopAt.push(C.length - 1);
+  }
+  const D = [0]; for (let i = 1; i < C.length; i++) D.push(D[i-1] + geoDist(C[i-1], C[i]));
+  return { C, M, D, total: D[D.length - 1], stopD: stopAt.map(i => D[i]), special };
+}
+function pathAt(path, d){
+  const { C, D, M } = path; d = Math.max(0, Math.min(d, path.total));
+  let lo = 0, hi = D.length - 1;
+  while (hi - lo > 1){ const mid = (lo + hi) >> 1; if (D[mid] <= d) lo = mid; else hi = mid; }
+  const f = D[hi] > D[lo] ? (d - D[lo]) / (D[hi] - D[lo]) : 0;
+  return { p: [C[lo][0] + (C[hi][0]-C[lo][0])*f, C[lo][1] + (C[hi][1]-C[lo][1])*f], mode: M[lo] };
+}
+
+const VEH_CABLE = `<svg class="veh veh-cable" viewBox="-16 -18 32 36" width="32" height="36" aria-hidden="true"><path d="M-16,-15 L16,-11" stroke="#1d2327" stroke-width="1.6"/><path d="M0,-13 L0,-7" stroke="#1d2327" stroke-width="2"/><rect x="-10" y="-7" width="20" height="20" rx="4" fill="#f2b705" stroke="#082b3b" stroke-width="1.6"/><rect x="-7" y="-4" width="14" height="8" rx="1.5" fill="#082b3b" opacity=".85"/></svg>`;
+const VEH_WALK = `<svg class="veh veh-walk" viewBox="-12 -14 24 28" width="24" height="28" aria-hidden="true"><circle r="10" fill="#f2b705" stroke="#082b3b" stroke-width="1.6"/><circle cx="0" cy="-4.5" r="2.4" fill="#082b3b"/><path d="M0,-1.5 L0,4 M0,4 L-3,8.5 M0,4 L3,8.5 M-4,1 L4,1" stroke="#082b3b" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>`;
+
+function runMap(root, keys){
+  runMap2D(root, keys);                       // instant flat map, upgraded below when possible
+  if (!keys.length || !hasWebGL()) return;
+  const box = root.querySelector(".mapbox"), pageToken = animToken;
+  Promise.all([loadML(), loadRoads()]).then(([ml, roads]) => {
+    if (!box.isConnected || animToken !== pageToken) return;
+    runMap3D(root, keys, ml, roads);
+  }).catch(() => { /* keep the flat map */ });
+}
+
+function runMap3D(root, keys, ml, roads){
+  const box = root.querySelector(".mapbox"), svg = box.querySelector(".map"), now = box.querySelector(".now");
+  const list = root.querySelector(".stops"), items = list ? [...list.children] : [], replay = box.querySelector(".replay");
+  const path = buildPath(keys, roads), LL = keys.map(k => [LM[k][1], LM[k][0]]), last = keys.length - 1;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const holder = document.createElement("div"); holder.className = "map3d";
+  svg.after(holder);
+  let map;
+  try {
+    map = new ml.Map({
+      container: holder, attributionControl: false, cooperativeGestures: true, maxPitch: 75,
+      center: LL[0], zoom: 11, pitch: 0, fadeDuration: 0,
+      style: {
+        version: 8,
+        sources: {
+          sat: { type: "raster", tileSize: 256, maxzoom: 19,
+                 tiles: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"],
+                 attribution: 'Imagery &copy; <a href="https://www.esri.com/" target="_blank" rel="noopener">Esri</a>, Maxar, Earthstar Geographics' },
+          labels: { type: "raster", tileSize: 256,
+                 tiles: [`https://basemaps.cartocdn.com/rastertiles/dark_only_labels/{z}/{x}/{y}@2x.png?key=${CARTO_KEY}`],
+                 attribution: MAP_CREDIT },
+          dem: { type: "raster-dem", tileSize: 256, maxzoom: 14, encoding: "terrarium",
+                 tiles: ["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"],
+                 attribution: 'Terrain: <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener">Mapzen</a>' },
+          route: { type: "geojson", lineMetrics: true, data: { type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: path.C.length > 1 ? path.C : [LL[0], LL[0]] } } },
+          special: { type: "geojson", data: { type: "FeatureCollection", features: path.special } }
+        },
+        layers: [
+          { id: "sat", type: "raster", source: "sat", paint: { "raster-contrast": 0.08, "raster-saturation": 0.08 } },
+          { id: "labels", type: "raster", source: "labels", paint: { "raster-opacity": 0.9 } },
+          { id: "route-case", type: "line", source: "route", layout: { "line-cap": "round", "line-join": "round" },
+            paint: { "line-color": "#082b3b", "line-opacity": 0.6, "line-width": ["interpolate", ["linear"], ["zoom"], 8, 5, 15, 12] } },
+          { id: "route-ahead", type: "line", source: "route", layout: { "line-cap": "round", "line-join": "round" },
+            paint: { "line-color": "#ffffff", "line-opacity": 0.9, "line-width": ["interpolate", ["linear"], ["zoom"], 8, 2, 15, 4], "line-dasharray": [1.2, 1.6] } },
+          { id: "route-trail", type: "line", source: "route", layout: { "line-cap": "round", "line-join": "round" },
+            paint: { "line-width": ["interpolate", ["linear"], ["zoom"], 8, 3.5, 15, 8], "line-gradient": ["step", ["line-progress"], "#f2b705", 0.000001, "rgba(242,183,5,0)"] } },
+          { id: "special", type: "line", source: "special",
+            paint: { "line-color": "#f2b705", "line-width": ["interpolate", ["linear"], ["zoom"], 8, 2, 15, 4], "line-dasharray": [0.4, 1.4] } }
+        ],
+        terrain: { source: "dem", exaggeration: 1.5 },
+        sky: { "sky-color": "#7fb8e6", "horizon-color": "#dcecf5", "fog-color": "#e8f1f5", "sky-horizon-blend": 0.6, "horizon-fog-blend": 0.7, "fog-ground-blend": 0.35 }
+      }
+    });
+  } catch (e) { holder.remove(); return; }    // no WebGL after all: keep the flat map
+
+  // Hand over from the flat map
+  animToken++; const my = animToken;
+  box.classList.add("is-3d");
+  box.querySelector(".snap")?.remove(); now.classList.remove("sr");
+  const note = root.querySelector(".map-note"); if (note) note.textContent = tl("ui.map3d");
+  map.addControl(new ml.AttributionControl({ compact: true }), "bottom-right");
+  map.addControl(new ml.NavigationControl({ showCompass: true, visualizePitch: true }), "top-left");
+
+  const marks = keys.map((k, i) => {
+    const el = document.createElement("div"); el.className = "mk3"; el.textContent = i + 1; el.title = lmName(k);
+    new ml.Marker({ element: el }).setLngLat(LL[i]).addTo(map); return el;
+  });
+  const vEl = document.createElement("div"); vEl.className = "veh3";
+  vEl.innerHTML = `<svg class="veh veh-car" viewBox="-20 -14 40 28" width="40" height="28" aria-hidden="true">${CAR}</svg>${VEH_CABLE}${VEH_WALK}`;
+  const veh = new ml.Marker({ element: vEl, rotationAlignment: "map", pitchAlignment: "map" }).setLngLat(LL[0]).addTo(map);
+  let vMode = "";
+  const setMode = mode => {
+    if (mode === vMode) return; vMode = mode; vEl.dataset.mode = mode;
+    const flat = mode === "road";
+    veh.setRotationAlignment(flat ? "map" : "viewport"); veh.setPitchAlignment(flat ? "map" : "viewport");
+    if (!flat) veh.setRotation(0);
+  };
+  const headAt = d => geoBearing(pathAt(path, d - 60).p, pathAt(path, d + 60).p);
+  let heading = path.total > 0 ? headAt(0) : 0;
+  const placeAt = d => {
+    const at = pathAt(path, d); setMode(at.mode); veh.setLngLat(at.p);
+    if (path.total > 0) heading = angLerp(heading, headAt(d), 0.35);
+    if (at.mode === "road") veh.setRotation(heading - 90);
+    return at.p;
+  };
+  const setTrail = d => {
+    const f = path.total > 0 ? Math.max(d / path.total, 0.000001) : 0.000001;
+    map.setPaintProperty("route-trail", "line-gradient", f >= 0.9999 ? "#f2b705" : ["step", ["line-progress"], "#f2b705", f, "rgba(242,183,5,0)"]);
+  };
+  const mark = i => {
+    marks.forEach((m, j) => m.classList.toggle("seen", j <= i));
+    items.forEach((li, j) => { li.classList.toggle("seen", j <= i); li.classList.toggle("active", j === i); });
+    now.textContent = tl("ui.now") + " " + lmName(keys[i]);
+  };
+
+  // Landmark photo card that grows out of the stop and shrinks back into it
+  const snap = document.createElement("figure"); snap.className = "snap";
+  snap.innerHTML = `<img alt=""><figcaption><span class="sn"></span><b></b></figcaption>`; box.appendChild(snap);
+  const snapImg = snap.querySelector("img");
+  const shrunk = i => { const pt = map.project(LL[i]), b = box.getBoundingClientRect(); return `translate(calc(-50% + ${pt.x - b.width/2}px), calc(-50% + ${pt.y - b.height/2}px)) scale(.05)`; };
+  const snapIn = i => {
+    setLmImg(snapImg, keys[i]); snapImg.alt = lmName(keys[i]);
+    snap.querySelector(".sn").textContent = i + 1; snap.querySelector("b").textContent = lmName(keys[i]);
+    snap.style.transition = "none"; snap.style.opacity = 0; snap.style.transform = shrunk(i);
+    void snap.offsetWidth; snap.style.transition = ""; snap.style.opacity = 1; snap.style.transform = "translate(-50%,-50%) scale(1)";
+  };
+  const snapOut = i => { snap.style.opacity = 0; snap.style.transform = shrunk(i); };
+
+  // Camera
+  const bounds = new ml.LngLatBounds(path.C[0], path.C[0]); path.C.forEach(c => bounds.extend(c));
+  const pad = () => { const r = box.getBoundingClientRect(); return { top: r.height * .14, bottom: r.height * .14, left: r.width * .1, right: r.width * .1 }; };
+  const overview = (duration) => {
+    if (path.total < 50){ map.easeTo({ center: LL[0], zoom: 15.2, pitch: 55, bearing: -20, duration, essential: true }); return; }
+    const cam = map.cameraForBounds(bounds, { padding: pad(), bearing: -12 });
+    map.easeTo({ center: cam.center, zoom: Math.min(cam.zoom - 0.35, 15), pitch: 48, bearing: -12, duration, essential: true });
+  };
+  const legKm = i => (path.stopD[i+1] - path.stopD[i]) / 1000;
+  const followZoom = i => Math.max(10.6, Math.min(14.6, 14 - 0.62 * Math.log2(Math.max(legKm(i), 0.4))));
+  let follow = true, camBearing = 0;
+  ["dragstart", "zoomstart", "rotatestart", "pitchstart"].forEach(ev => map.on(ev, e => { if (e.originalEvent) follow = false; }));
+
+  const finish = () => { placeAt(path.total); setTrail(path.total); mark(last); };
+  map.once("load", () => {
+    if (my !== animToken) return;
+    holder.querySelector(".maplibregl-ctrl-attrib")?.classList.remove("maplibregl-compact-show");   // start folded into the (i) button
+    if (keys.length < 2){ vEl.style.display = "none"; mark(0); replay.hidden = true; overview(reduce ? 0 : 2500); return; }
+    if (reduce){ finish(); overview(0); replay.hidden = true; return; }
+    replay.hidden = false;
+    // phases: overview, then stop / drive / stop / ..., hide card, overview with the whole route, loop
+    const phases = [{ o: 0, dur: 3400 }, { p: 0, dur: 3000 }];
+    for (let i = 0; i < last; i++){ phases.push({ m: i, dur: Math.max(3000, Math.min(2400 + legKm(i) * 95, 9000)) }); phases.push({ p: i + 1, dur: 3000 }); }
+    phases.push({ h: last, dur: 900 }, { o: 1, dur: 4200 });
+    let ph = 0, el = 0, prev = null, visible = true;
+    new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(box);
+    const enter = k => {
+      const P = phases[k];
+      if (P.o === 0){ snapOut(0); setTrail(0); placeAt(0); mark(0); if (follow) overview(2600); }
+      else if (P.o === 1){ setTrail(path.total); if (follow) overview(2400); }
+      else if (P.p !== undefined){
+        mark(P.p); snapIn(P.p);
+        if (P.p === 0){ setTrail(0); placeAt(0); camBearing = heading; if (follow) map.easeTo({ center: LL[0], zoom: followZoom(0), pitch: 60, bearing: camBearing, duration: 2200, essential: true }); }
+      }
+      else if (P.m !== undefined) snapOut(P.m);
+      else if (P.h !== undefined) snapOut(P.h);
+    };
+    const start = () => { follow = true; ph = 0; el = 0; enter(0); };
+    replay.onclick = start;
+    const ease = x => x < .5 ? 2*x*x : 1 - Math.pow(-2*x + 2, 2) / 2;
+    const frame = ts => {
+      if (my !== animToken || !box.isConnected){ map.remove(); return; }
+      const dt = prev === null ? 0 : Math.min(ts - prev, 250); prev = ts;
+      if (visible){
+        el += dt; const P = phases[ph], f = Math.min(el / P.dur, 1);
+        if (P.m !== undefined){
+          const d = path.stopD[P.m] + (path.stopD[P.m + 1] - path.stopD[P.m]) * ease(f);
+          const pos = placeAt(d); setTrail(d);
+          if (follow){
+            camBearing = angLerp(camBearing, heading, 0.03);
+            const z = map.getZoom(); map.jumpTo({ center: pos, bearing: camBearing, pitch: 60, zoom: z + (followZoom(P.m) - z) * 0.04 });
+          }
+        }
+        if (f >= 1){ ph = (ph + 1) % phases.length; el = 0; if (ph === 0) ph = 1, setTrail(0); enter(ph); }
+      }
+      requestAnimationFrame(frame);
+    };
+    enter(0); requestAnimationFrame(frame);
+  });
+  map.on("error", () => {});                  // a missing tile should never stop the tour
 }
 
 /* ---- Pages ---- */
