@@ -123,7 +123,7 @@ section[id],[id="private"]{scroll-margin-top:84px}
 .contact-card .qr img{background:#fff}
 @media (max-width:800px){.contact-grid{grid-template-columns:1fr}}
 
-/* Itinerary map with moving point */
+/* Itinerary map with moving car */
 .mapbox{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
 .map{display:block;width:100%;height:auto}
 .map .sea{fill:var(--mist)}
@@ -133,7 +133,7 @@ section[id],[id="private"]{scroll-margin-top:84px}
 .map .mk circle{fill:var(--surface);stroke:var(--lagoon);stroke-width:2.5;transition:fill .3s}
 .map .mk text{font:700 11px var(--body);fill:var(--lagoon);text-anchor:middle;dominant-baseline:central;transition:fill .3s}
 .map .mk.seen circle{fill:var(--lagoon)}.map .mk.seen text{fill:var(--surface)}
-.map .dot{fill:var(--lantern);stroke:var(--sea);stroke-width:2.5}
+.map .car-shadow{fill:#082b3b;opacity:.22}.map .car-wheel{fill:#1d2327}.map .car-body{fill:var(--lantern);stroke:var(--sea);stroke-width:1.6}.map .car-roof{fill:#ffd23f}.map .car-glass{fill:var(--sea);opacity:.85}.map .car-light{fill:#fffbe6}
 .map .halo{fill:var(--lantern);animation:pulse 1.6s ease-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes pulse{from{transform:scale(1);opacity:.5}to{transform:scale(2.8);opacity:0}}
 .now{position:absolute;left:12px;bottom:12px;background:var(--sea);color:var(--on-sea);padding:7px 14px;border-radius:99px;font-weight:600;font-size:.9rem;max-width:calc(100% - 28px);box-shadow:0 6px 18px #0003}

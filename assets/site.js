@@ -1292,21 +1292,25 @@ function drawMap(svg, keys){
   svg.innerHTML = `<polygon class="sea" points="${poly(SEA)}"/><polyline class="coast" points="${poly(COAST)}"/>`
     + (pts.length > 1 ? `<path class="route" d="${d}"/><path class="trail" d="${d}"/>` : "")
     + pts.map((p,i)=>`<g class="mk" data-i="${i}" transform="translate(${p})"><circle r="11"/><text>${i+1}</text></g>`).join("")
-    + `<circle class="halo" r="9" cx="${pts[0][0]}" cy="${pts[0][1]}"/><circle class="dot" r="8" cx="${pts[0][0]}" cy="${pts[0][1]}"/>`;
+    + `<circle class="halo" r="9" cx="${pts[0][0]}" cy="${pts[0][1]}"/><g class="car" transform="translate(${pts[0]})">${CAR}</g>`;
   const lens = segs.map(sd => { const tmp = document.createElementNS(NS,"path"); tmp.setAttribute("d", sd); svg.appendChild(tmp); const L = tmp.getTotalLength(); tmp.remove(); return L; });
   return { pts, lens };
 }
 
+const CAR = `<ellipse class="car-shadow" cx="1" cy="2" rx="17" ry="10"/><rect class="car-wheel" x="-11" y="-10" width="7" height="3.4" rx="1.4"/><rect class="car-wheel" x="5" y="-10" width="7" height="3.4" rx="1.4"/><rect class="car-wheel" x="-11" y="6.6" width="7" height="3.4" rx="1.4"/><rect class="car-wheel" x="5" y="6.6" width="7" height="3.4" rx="1.4"/><rect class="car-body" x="-15" y="-8" width="30" height="16" rx="5.5"/><path class="car-glass" d="M3.2,-6.2 L8.6,-5 Q10.2,0 8.6,5 L3.2,6.2 Z"/><path class="car-glass" d="M-11.6,-5.4 L-8.4,-6.2 L-8.4,6.2 L-11.6,5.4 Z"/><rect class="car-roof" x="-7.4" y="-6.2" width="10" height="12.4" rx="2"/><rect class="car-light" x="13.2" y="-6.4" width="1.6" height="3.2" rx=".8"/><rect class="car-light" x="13.2" y="3.2" width="1.6" height="3.2" rx=".8"/>`;
 function runMap(root, keys){
   const svg = root.querySelector(".map"), now = root.querySelector(".now"), list = root.querySelector(".stops"), box = root.querySelector(".mapbox");
   keys.forEach(wikiPhoto);
   root.querySelectorAll(".sthumb").forEach(im => setLmImg(im, im.dataset.lm));
   const { pts, lens } = drawMap(svg, keys);
-  const trail = svg.querySelector(".trail"), dot = svg.querySelector(".dot"), halo = svg.querySelector(".halo");
+  const trail = svg.querySelector(".trail"), car = svg.querySelector(".car"), halo = svg.querySelector(".halo");
   const marks = [...svg.querySelectorAll(".mk")], items = list ? [...list.children] : [];
   const total = lens.reduce((a,b)=>a+b, 0), cum = [0];
   lens.forEach((L,i)=>cum.push(cum[i]+L));
-  const place = (x,y) => { dot.setAttribute("cx",x); dot.setAttribute("cy",y); halo.setAttribute("cx",x); halo.setAttribute("cy",y); };
+  const headAt = at => { const a = trail.getPointAtLength(Math.max(at - 2, 0)), b = trail.getPointAtLength(Math.min(at + 2, total)); return Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI; };
+  let ang = 0;
+  /* Move the car to (x,y); "a" is its heading in degrees (keeps the last heading if omitted) */
+  const place = (x,y,a) => { if (a !== undefined) ang = a; car.setAttribute("transform", `translate(${x},${y}) rotate(${ang})`); halo.setAttribute("cx",x); halo.setAttribute("cy",y); };
   const mark = i => {
     marks.forEach((m,j)=>m.classList.toggle("seen", j<=i));
     items.forEach((li,j)=>{ li.classList.toggle("seen", j<=i); li.classList.toggle("active", j===i); });
@@ -1336,7 +1340,7 @@ function runMap(root, keys){
 
   trail.style.strokeDasharray = total;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduce){ trail.style.strokeDashoffset = 0; place(...pts[pts.length-1]); mark(pts.length-1); replay.hidden = true; snap.remove(); now.classList.remove("sr"); return; }
+  if (reduce){ trail.style.strokeDashoffset = 0; place(...pts[pts.length-1], headAt(total)); mark(pts.length-1); replay.hidden = true; snap.remove(); now.classList.remove("sr"); return; }
 
   const last = pts.length - 1;
   const phases = [{p:0, dur:2600}];
@@ -1344,7 +1348,7 @@ function runMap(root, keys){
   phases.push({h:last, dur:900});
   const start = () => {
     const my = ++animToken; let ph = 0, t0 = null;
-    trail.style.strokeDashoffset = total; place(...pts[0]); mark(0); snapIn(0);
+    trail.style.strokeDashoffset = total; place(...pts[0], headAt(0)); mark(0); snapIn(0);
     const ease = x => x<.5 ? 2*x*x : 1-Math.pow(-2*x+2,2)/2;
     const frame = ts => {
       if (my !== animToken || !svg.isConnected) return;
@@ -1353,11 +1357,11 @@ function runMap(root, keys){
       if (P.m !== undefined){
         const at = cum[P.m] + lens[P.m] * ease(f);
         const pt = trail.getPointAtLength(at);
-        place(pt.x, pt.y); trail.style.strokeDashoffset = total - at;
+        place(pt.x, pt.y, headAt(at)); trail.style.strokeDashoffset = total - at;
       }
       if (f >= 1){
         ph++; t0 = ts;
-        if (ph >= phases.length){ ph = 0; trail.style.strokeDashoffset = total; place(...pts[0]); }
+        if (ph >= phases.length){ ph = 0; trail.style.strokeDashoffset = total; place(...pts[0], headAt(0)); }
         const N = phases[ph];
         if (N.p !== undefined){ mark(N.p); snapIn(N.p); }
         else if (N.m !== undefined) snapOut(N.m);
