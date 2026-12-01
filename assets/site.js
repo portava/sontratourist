@@ -1424,7 +1424,6 @@ function hasWebGL(){
 const RAD = Math.PI / 180;
 const geoDist = (a, b) => { const dLa = (b[1]-a[1])*RAD, dLo = (b[0]-a[0])*RAD, h = Math.sin(dLa/2)**2 + Math.cos(a[1]*RAD)*Math.cos(b[1]*RAD)*Math.sin(dLo/2)**2; return 12742000 * Math.asin(Math.sqrt(h)); };
 const geoBearing = (a, b) => { const y = Math.sin((b[0]-a[0])*RAD)*Math.cos(b[1]*RAD), x = Math.cos(a[1]*RAD)*Math.sin(b[1]*RAD) - Math.sin(a[1]*RAD)*Math.cos(b[1]*RAD)*Math.cos((b[0]-a[0])*RAD); return (Math.atan2(y, x)/RAD + 360) % 360; };
-const angLerp = (a, b, t) => { const d = ((b - a + 540) % 360) - 180; return a + d * t; };
 
 /* Join the stops into one path along real roads: coords [lng,lat], cumulative metres, travel mode per point */
 function buildPath(keys, roads){
@@ -1450,6 +1449,45 @@ function pathAt(path, d){
   return { p: [C[lo][0] + (C[hi][0]-C[lo][0])*f, C[lo][1] + (C[hi][1]-C[lo][1])*f], mode: M[lo] };
 }
 
+/* Smooth motion profile, sampled every 10 m along the path:
+   P    = gently rounded driving line (corners eased so the car never snaps)
+   carH = car heading, averaged over ~90 m so it turns through bends
+   camH = camera heading, averaged over ~3 km so the view follows the road's
+          general direction instead of swinging at every hairpin
+   Headings are "unwrapped" (no jump between 359° and 0°), so they can be averaged. */
+function addProfile(path){
+  const STEP = 10, n = Math.max(2, Math.ceil(path.total / STEP) + 1);
+  const raw = Array.from({ length: n }, (_, i) => pathAt(path, Math.min(i * STEP, path.total)).p);
+  const W = 2, P = raw.map((_, i) => {
+    let x = 0, y = 0, c = 0;
+    for (let k = -W; k <= W; k++){ const j = Math.min(n - 1, Math.max(0, i + k)); x += raw[j][0]; y += raw[j][1]; c++; }
+    return [x / c, y / c];
+  });
+  const H = P.map((_, i) => geoBearing(P[Math.max(0, i - 2)], P[Math.min(n - 1, i + 2)]));
+  for (let i = 1; i < n; i++) H[i] = H[i - 1] + ((((H[i] - H[i - 1]) % 360) + 540) % 360 - 180);
+  const pre = [0]; H.forEach(h => pre.push(pre[pre.length - 1] + h));
+  const avg = (i, w) => { const a = Math.max(0, i - w), b = Math.min(n - 1, i + w); return (pre[b + 1] - pre[a]) / (b - a + 1); };
+  path.step = STEP; path.P = P; path.avg = avg;
+  path.camH = H.map((_, i) => avg(i, 150));
+  return path;
+}
+/* carWin = half-width (in 10 m samples) of the car's heading average; grows with speed */
+function profileAt(path, d, carWin = 4){
+  const n = path.P.length, x = Math.max(0, Math.min(d / path.step, n - 1)), i = Math.min(Math.floor(x), n - 2), f = x - i;
+  const a = path.P[i], b = path.P[i + 1], w = Math.round(carWin);
+  const c0 = path.avg(i, w), c1 = path.avg(i + 1, w);
+  return { p: [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f],
+           car: c0 + (c1 - c0) * f,
+           cam: path.camH[i] + (path.camH[i + 1] - path.camH[i]) * f };
+}
+/* Frame-rate independent easing toward a target angle, with a top turning speed */
+const turnToward = (cur, target, dt, tau, maxDegPerSec) => {
+  const diff = ((((target - cur) % 360) + 540) % 360) - 180;
+  let step = diff * (1 - Math.exp(-dt / tau));
+  const cap = maxDegPerSec * dt / 1000; if (Math.abs(step) > cap) step = Math.sign(step) * cap;
+  return cur + step;
+};
+
 const VEH_CABLE = `<svg class="veh veh-cable" viewBox="-16 -18 32 36" width="32" height="36" aria-hidden="true"><path d="M-16,-15 L16,-11" stroke="#1d2327" stroke-width="1.6"/><path d="M0,-13 L0,-7" stroke="#1d2327" stroke-width="2"/><rect x="-10" y="-7" width="20" height="20" rx="4" fill="#f2b705" stroke="#082b3b" stroke-width="1.6"/><rect x="-7" y="-4" width="14" height="8" rx="1.5" fill="#082b3b" opacity=".85"/></svg>`;
 const VEH_WALK = `<svg class="veh veh-walk" viewBox="-12 -14 24 28" width="24" height="28" aria-hidden="true"><circle r="10" fill="#f2b705" stroke="#082b3b" stroke-width="1.6"/><circle cx="0" cy="-4.5" r="2.4" fill="#082b3b"/><path d="M0,-1.5 L0,4 M0,4 L-3,8.5 M0,4 L3,8.5 M-4,1 L4,1" stroke="#082b3b" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>`;
 
@@ -1466,7 +1504,7 @@ function runMap(root, keys){
 function runMap3D(root, keys, ml, roads){
   const box = root.querySelector(".mapbox"), svg = box.querySelector(".map"), now = box.querySelector(".now");
   const list = root.querySelector(".stops"), items = list ? [...list.children] : [], replay = box.querySelector(".replay");
-  const path = buildPath(keys, roads), LL = keys.map(k => [LM[k][1], LM[k][0]]), last = keys.length - 1;
+  const path = addProfile(buildPath(keys, roads)), LL = keys.map(k => [LM[k][1], LM[k][0]]), last = keys.length - 1;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const holder = document.createElement("div"); holder.className = "map3d";
@@ -1523,7 +1561,7 @@ function runMap3D(root, keys, ml, roads){
   });
   const vEl = document.createElement("div"); vEl.className = "veh3";
   vEl.innerHTML = `<svg class="veh veh-car" viewBox="-20 -14 40 28" width="40" height="28" aria-hidden="true">${CAR}</svg>${VEH_CABLE}${VEH_WALK}`;
-  const veh = new ml.Marker({ element: vEl, rotationAlignment: "map", pitchAlignment: "map" }).setLngLat(LL[0]).addTo(map);
+  const veh = new ml.Marker({ element: vEl, rotationAlignment: "map", pitchAlignment: "map", subpixelPositioning: true }).setLngLat(LL[0]).addTo(map);
   let vMode = "";
   const setMode = mode => {
     if (mode === vMode) return; vMode = mode; vEl.dataset.mode = mode;
@@ -1531,16 +1569,24 @@ function runMap3D(root, keys, ml, roads){
     veh.setRotationAlignment(flat ? "map" : "viewport"); veh.setPitchAlignment(flat ? "map" : "viewport");
     if (!flat) veh.setRotation(0);
   };
-  const headAt = d => geoBearing(pathAt(path, d - 60).p, pathAt(path, d + 60).p);
-  let heading = path.total > 0 ? headAt(0) : 0;
-  const placeAt = d => {
-    const at = pathAt(path, d); setMode(at.mode); veh.setLngLat(at.p);
-    if (path.total > 0) heading = angLerp(heading, headAt(d), 0.35);
+  let heading = path.total > 0 ? profileAt(path, 0).car : 0;
+  /* dt = ms since the last frame; 0 means "jump straight there" (start, replay, still view) */
+  let lastD = 0;
+  const placeAt = (d, dt = 0) => {
+    // look over about 0.25 s of travel: wide at highway speed, tight when slowing into a stop
+    const speed = dt ? Math.abs(d - lastD) / dt * 1000 : 0; lastD = d;
+    const at = pathAt(path, d), pr = profileAt(path, d, Math.max(4, Math.min(speed * 0.25 / path.step, 80))); setMode(at.mode);
+    const pos = at.mode === "road" ? pr.p : at.p;          // cable car and walking stay on their straight line
+    veh.setLngLat(pos);
+    heading = dt ? turnToward(heading, pr.car, dt, 90, 360) : pr.car;
     if (at.mode === "road") veh.setRotation(heading - 90);
-    return at.p;
+    return pos;
   };
+  let trailF = -1;
   const setTrail = d => {
     const f = path.total > 0 ? Math.max(d / path.total, 0.000001) : 0.000001;
+    if (Math.abs(f - trailF) < 0.0004 && f < 0.9999 && f > 0.00001) return;   // redraw only when it visibly grows
+    trailF = f;
     map.setPaintProperty("route-trail", "line-gradient", f >= 0.9999 ? "#f2b705" : ["step", ["line-progress"], "#f2b705", f, "rgba(242,183,5,0)"]);
   };
   const mark = i => {
@@ -1594,9 +1640,9 @@ function runMap3D(root, keys, ml, roads){
       else if (P.o === 1){ setTrail(path.total); if (follow) overview(2400); }
       else if (P.p !== undefined){
         mark(P.p); snapIn(P.p);
-        if (P.p === 0){ setTrail(0); placeAt(0); camBearing = heading; if (follow) map.easeTo({ center: LL[0], zoom: followZoom(0), pitch: 60, bearing: camBearing, duration: 2200, essential: true }); }
+        if (P.p === 0){ setTrail(0); placeAt(0); camBearing = profileAt(path, 0).cam; if (follow) map.easeTo({ center: LL[0], zoom: followZoom(0), pitch: 60, bearing: camBearing, duration: 2200, essential: true }); }
       }
-      else if (P.m !== undefined) snapOut(P.m);
+      else if (P.m !== undefined){ P.z0 = undefined; snapOut(P.m); }
       else if (P.h !== undefined) snapOut(P.h);
     };
     const start = () => { follow = true; ph = 0; el = 0; enter(0); };
@@ -1609,10 +1655,13 @@ function runMap3D(root, keys, ml, roads){
         el += dt; const P = phases[ph], f = Math.min(el / P.dur, 1);
         if (P.m !== undefined){
           const d = path.stopD[P.m] + (path.stopD[P.m + 1] - path.stopD[P.m]) * ease(f);
-          const pos = placeAt(d); setTrail(d);
+          const pos = placeAt(d, dt); setTrail(d);
           if (follow){
-            camBearing = angLerp(camBearing, heading, 0.03);
-            const z = map.getZoom(); map.jumpTo({ center: pos, bearing: camBearing, pitch: 60, zoom: z + (followZoom(P.m) - z) * 0.04 });
+            // ease the camera into each new leg: turning and zooming start gently instead of at full speed
+            const ramp = ease(Math.min(el / 1500, 1));
+            if (P.z0 === undefined) P.z0 = map.getZoom();
+            camBearing = turnToward(camBearing, profileAt(path, d).cam, dt, 900, 28 * ramp + 0.5);
+            map.jumpTo({ center: pos, bearing: camBearing, pitch: 60, zoom: P.z0 + (followZoom(P.m) - P.z0) * ramp });
           }
         }
         if (f >= 1){ ph = (ph + 1) % phases.length; el = 0; if (ph === 0) ph = 1, setTrail(0); enter(ph); }
