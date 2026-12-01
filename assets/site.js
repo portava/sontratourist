@@ -137,6 +137,16 @@ window.I18N = {
 "ui.quoteFare": "Fare confirmed by message",
 "ui.approx": "Approximate map",
 "ui.map3d": "Real roads, satellite imagery and 3D terrain. Drag to look around.",
+"seo.tour": "Tour from Da Nang with Sơn Trà Tourist{from}. Book on WhatsApp or call +84 931 056 777.",
+"seo.from": ", from {p} per adult",
+"seo.route": "Private car and driver from Sơn Trà Tourist in Da Nang, in 4, 7 or 16-seat vehicles. Book on WhatsApp or call +84 931 056 777.",
+"seo.tours": "Day tours and private multi-day trips from Da Nang to Hoi An, Hue, Ba Na Hills and the Son Tra Peninsula.",
+"seo.routes": "Private airport transfers and car hire in Da Nang: airport to hotel, Hoi An, Ba Na Hills and back to the airport.",
+"seo.guides": "Airport pickups, flight timing, attraction tickets and how prices are confirmed with Sơn Trà Tourist in Da Nang.",
+"seo.contact": "Call or message +84 931 056 777 on WhatsApp, Zalo, KakaoTalk, LINE or WeChat. Office: 59 Tran Quy Cap, Da Nang.",
+"seo.mem": "Airport pickups, food stops, Da Nang, Hoi An, Ba Na Hills, golf and more.",
+"seo.privacy": "How Sơn Trà Tourist handles the personal details you share when booking an airport transfer or tour in Da Nang, Vietnam.",
+"ex.map": "Interactive map of attractions",
 "ui.allTours": "All tours",
 "ui.more": "More tours",
 "ui.allRoutes": "All private car routes",
@@ -342,6 +352,16 @@ window.I18N = {
 "ui.quoteFare": "Giá xác nhận qua tin nhắn",
 "ui.approx": "Bản đồ minh họa",
 "ui.map3d": "Đường thực tế, ảnh vệ tinh và địa hình 3D. Kéo để xem xung quanh.",
+"seo.tour": "Tour khởi hành từ Đà Nẵng cùng Sơn Trà Tourist{from}. Đặt qua WhatsApp hoặc gọi +84 931 056 777.",
+"seo.from": ", giá từ {p}/người lớn",
+"seo.route": "Xe riêng có tài xế của Sơn Trà Tourist tại Đà Nẵng, xe 4, 7 hoặc 16 chỗ. Đặt qua WhatsApp hoặc gọi +84 931 056 777.",
+"seo.tours": "Tour trong ngày và tour riêng nhiều ngày từ Đà Nẵng đi Hội An, Huế, Bà Nà Hills và bán đảo Sơn Trà.",
+"seo.routes": "Xe đưa đón sân bay và thuê xe riêng tại Đà Nẵng: sân bay về khách sạn, Hội An, Bà Nà Hills và ra sân bay.",
+"seo.guides": "Đón sân bay, canh giờ bay, vé tham quan và cách xác nhận giá với Sơn Trà Tourist tại Đà Nẵng.",
+"seo.contact": "Gọi hoặc nhắn +84 931 056 777 qua WhatsApp, Zalo, KakaoTalk, LINE hoặc WeChat. Văn phòng: 59 Trần Quý Cáp, Đà Nẵng.",
+"seo.mem": "Đón sân bay, ẩm thực, Đà Nẵng, Hội An, Bà Nà Hills, golf và nhiều hơn nữa.",
+"seo.privacy": "Cách Sơn Trà Tourist xử lý thông tin cá nhân bạn cung cấp khi đặt xe đưa đón sân bay hoặc tour tại Đà Nẵng.",
+"ex.map": "Bản đồ tương tác các điểm tham quan",
 "ui.allTours": "Tất cả tour",
 "ui.more": "Tour khác",
 "ui.allRoutes": "Tất cả tuyến xe riêng",
@@ -547,6 +567,16 @@ window.I18N = {
 "ui.quoteFare": "价格通过消息确认",
 "ui.approx": "示意地图",
 "ui.map3d": "真实道路、卫星影像和3D地形。拖动可环顾四周。",
+"seo.tour": "Sơn Trà Tourist 岘港出发{from}。可通过 WhatsApp 预订或致电 +84 931 056 777。",
+"seo.from": "，每位成人 {p} 起",
+"seo.route": "Sơn Trà Tourist 岘港专车配司机，提供4座、7座或16座车型。可通过 WhatsApp 预订或致电 +84 931 056 777。",
+"seo.tours": "从岘港出发前往会安、顺化、巴拿山和山茶半岛的一日游及多日私人游。",
+"seo.routes": "岘港机场专车接送与包车服务：机场至酒店、会安、巴拿山以及返回机场。",
+"seo.guides": "关于机场接机、航班时间、景点门票以及如何与 Sơn Trà Tourist 确认价格的实用说明。",
+"seo.contact": "通过 WhatsApp、Zalo、KakaoTalk、LINE 或微信联系 +84 931 056 777。办公室：59 Trần Quý Cáp, 岘港。",
+"seo.mem": "机场接送、美食、岘港、会安、巴拿山、高尔夫等精彩瞬间。",
+"seo.privacy": "Sơn Trà Tourist 如何处理您在预订岘港机场接送或旅游行程时提供的个人信息。",
+"ex.map": "景点互动地图",
 "ui.allTours": "全部行程",
 "ui.more": "更多行程",
 "ui.allRoutes": "全部专车路线",
@@ -752,6 +782,16 @@ window.I18N = {
 "ui.quoteFare": "Цена подтверждается в сообщении",
 "ui.approx": "Схематичная карта",
 "ui.map3d": "Реальные дороги, спутниковые снимки и 3D-рельеф. Перетащите, чтобы осмотреться.",
+"seo.tour": "Тур из Дананга с Sơn Trà Tourist{from}. Бронирование в WhatsApp или по телефону +84 931 056 777.",
+"seo.from": ", от {p} за взрослого",
+"seo.route": "Автомобиль с водителем от Sơn Trà Tourist в Дананге: 4, 7 или 16 мест. Бронирование в WhatsApp или по телефону +84 931 056 777.",
+"seo.tours": "Однодневные и многодневные индивидуальные туры из Дананга в Хойан, Хюэ, Ба На Хиллз и на полуостров Шонча.",
+"seo.routes": "Трансферы из аэропорта и авто с водителем в Дананге: аэропорт — отель, Хойан, Ба На Хиллз и обратно в аэропорт.",
+"seo.guides": "Встреча в аэропорту, время вылета, билеты на достопримечательности и подтверждение цены с Sơn Trà Tourist в Дананге.",
+"seo.contact": "Звоните или пишите на +84 931 056 777 в WhatsApp, Zalo, KakaoTalk, LINE или WeChat. Офис: 59 Tran Quy Cap, Дананг.",
+"seo.mem": "Встречи в аэропорту, еда, Дананг, Хойан, Ба На Хиллз, гольф и многое другое.",
+"seo.privacy": "Как Sơn Trà Tourist обрабатывает личные данные, которые вы указываете при бронировании трансфера или тура в Дананге.",
+"ex.map": "Интерактивная карта достопримечательностей",
 "ui.allTours": "Все туры",
 "ui.more": "Другие туры",
 "ui.allRoutes": "Все маршруты трансфера",
@@ -957,6 +997,16 @@ window.I18N = {
 "ui.quoteFare": "요금은 메시지로 확정",
 "ui.approx": "약도",
 "ui.map3d": "실제 도로, 위성 사진, 3D 지형. 드래그해서 둘러보세요.",
+"seo.tour": "Sơn Trà Tourist와 함께하는 다낭 출발 투어{from}. WhatsApp으로 예약하거나 +84 931 056 777로 전화하세요.",
+"seo.from": ", 성인 1인 {p}부터",
+"seo.route": "다낭 Sơn Trà Tourist의 기사 포함 전용 차량, 4·7·16인승. WhatsApp으로 예약하거나 +84 931 056 777로 전화하세요.",
+"seo.tours": "다낭에서 출발하는 호이안, 후에, 바나힐, 선짜 반도 당일 투어와 여러 날 프라이빗 투어.",
+"seo.routes": "다낭 공항 픽업·샌딩과 전용 차량 대절: 공항에서 호텔, 호이안, 바나힐, 그리고 공항까지.",
+"seo.guides": "공항 픽업, 항공편 시간, 관광지 입장권, Sơn Trà Tourist와의 요금 확인 방법을 안내합니다.",
+"seo.contact": "WhatsApp, Zalo, 카카오톡, LINE, 위챗으로 +84 931 056 777에 전화나 메시지를 보내세요. 사무실: 59 Tran Quy Cap, 다낭.",
+"seo.mem": "공항 픽업, 맛집, 다낭, 호이안, 바나힐, 골프 등 고객과 함께한 순간들.",
+"seo.privacy": "다낭 공항 픽업·샌딩이나 투어를 예약할 때 제공하신 개인정보를 Sơn Trà Tourist가 처리하는 방법.",
+"ex.map": "명소 인터랙티브 지도",
 "ui.allTours": "전체 투어",
 "ui.more": "다른 투어",
 "ui.allRoutes": "전체 전용 차량 노선",
@@ -1164,6 +1214,11 @@ const pkey = u => (String(u).match(/photo-(\d+-[0-9a-f]+)/) || String(u).match(/
 const localize = url => { const k = pkey(url); return k && PHOTO_MAP[k] ? BASE + PHOTO_MAP[k] : url; };
 const OP = f => localize(ORIG + f);
 const OWNP = k => (window.OWN_DATA || {})[k] || "";
+/* Own and guest photos also exist as 160/400/800 px WebP copies (name-400.webp ...).
+   RESP() returns srcset/sizes so each phone or screen downloads only the size it shows. */
+const RESP_RE = /^(.*\/assets\/photos\/(?:own|memories)\/[\w-]+)\.jpg$/;
+const RESP = (u, sizes) => { const m = RESP_RE.exec(u || ""); return m ? ` srcset="${m[1]}-160.webp 160w, ${m[1]}-400.webp 400w, ${m[1]}-800.webp 800w" sizes="${sizes}"` : ""; };
+const respImg = (im, u, sizes) => { const m = RESP_RE.exec(u || ""); if (m){ im.sizes = sizes; im.srcset = `${m[1]}-160.webp 160w, ${m[1]}-400.webp 400w, ${m[1]}-800.webp 800w`; } };
 const UNS = (id, w) => localize(`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w||1600}&q=70`);
 const PHONE = "+84 931 056 777";
 
@@ -1256,7 +1311,7 @@ const waLink = text => "https://wa.me/84931056777?text=" + encodeURIComponent(te
 const lmName = k => tl(LM[k][2]);
 
 const tourCard = T => `<a class="tour" href="${link("tour/"+T.slug)}"><div class="img"><img src="${T.img.replace('w=1600','w=900')}" alt="" loading="lazy"></div><h3>${tTitle(T)}</h3><p>${tDesc(T)}</p><div class="price">${tPrice(T)}</div></a>`;
-const routeRow = R => `<li><a href="${link("route/"+R.slug)}"><img class="thumb" src="${R.img.replace('w=1600','w=400')}" alt="" loading="lazy"><b>${tl(R.k+".t")}</b><span>${tl(R.k+".d")}</span><em>${tl("routes.more")}</em></a></li>`;
+const routeRow = R => `<li><a href="${link("route/"+R.slug)}"><img class="thumb" src="${R.img.replace('w=1600','w=400')}"${RESP(R.img, "120px")} alt="" loading="lazy"><b>${tl(R.k+".t")}</b><span>${tl(R.k+".d")}</span><em>${tl("routes.more")}</em></a></li>`;
 const backLink = () => `<a class="back" href="${link("")}">← ${tl("ui.back")}</a>`;
 const mapShell = (label) => `<div class="mapbox"><svg class="map" role="img" aria-label="${label}"></svg><div class="now" aria-live="polite"></div><button class="replay" type="button">↻ ${tl("ui.replay")}</button><p class="credit">${MAP_CREDIT}</p></div><p class="map-note">${tl("ui.approx")}</p>`;
 const stopList = keys => `<ol class="stops">${keys.map((k,i)=>`<li data-i="${i}"><span class="n">${i+1}</span><img class="sthumb" data-lm="${k}" alt=""><div class="sbody"><b class="nm">${lmName(k)}</b><p>${tl("lmd."+k)}</p></div></li>`).join("")}</ol>`;
@@ -1495,10 +1550,14 @@ function runMap(root, keys){
   runMap2D(root, keys);                       // instant flat map, upgraded below when possible
   if (!keys.length || !hasWebGL()) return;
   const box = root.querySelector(".mapbox"), pageToken = animToken;
-  Promise.all([loadML(), loadRoads()]).then(([ml, roads]) => {
+  const go = () => Promise.all([loadML(), loadRoads()]).then(([ml, roads]) => {
     if (!box.isConnected || animToken !== pageToken) return;
     runMap3D(root, keys, ml, roads);
   }).catch(() => { /* keep the flat map */ });
+  /* Load the 3D library (about 800 KB) only when the map is about to scroll into view */
+  if (!("IntersectionObserver" in window)) { go(); return; }
+  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); go(); } }, { rootMargin: "300px 0px" });
+  io.observe(box);
 }
 
 function runMap3D(root, keys, ml, roads){
@@ -1557,11 +1616,13 @@ function runMap3D(root, keys, ml, roads){
 
   const marks = keys.map((k, i) => {
     const el = document.createElement("div"); el.className = "mk3"; el.textContent = i + 1; el.title = lmName(k);
-    new ml.Marker({ element: el }).setLngLat(LL[i]).addTo(map); return el;
+    new ml.Marker({ element: el }).setLngLat(LL[i]).addTo(map);
+    el.setAttribute("role", "img"); el.setAttribute("aria-label", `${i + 1}. ${lmName(k)}`); return el;
   });
   const vEl = document.createElement("div"); vEl.className = "veh3";
   vEl.innerHTML = `<svg class="veh veh-car" viewBox="-20 -14 40 28" width="40" height="28" aria-hidden="true">${CAR}</svg>${VEH_CABLE}${VEH_WALK}`;
   const veh = new ml.Marker({ element: vEl, rotationAlignment: "map", pitchAlignment: "map", subpixelPositioning: true }).setLngLat(LL[0]).addTo(map);
+  vEl.removeAttribute("aria-label"); vEl.setAttribute("aria-hidden", "true");   // decorative: the "Now: ..." label announces progress
   let vMode = "";
   const setMode = mode => {
     if (mode === vMode) return; vMode = mode; vEl.dataset.mode = mode;
@@ -1691,7 +1752,7 @@ function pageTour(slug){
       <p class="note">${tl("t.note")}</p></aside>
   </div>
   <section class="transfers view-sec"><div class="wrap"><div class="head"><h2>${tl("ui.more")}</h2><a class="more" href="${link("tours")}">${tl("day.all")}</a></div><div class="tours">${others.map(tourCard).join("")}</div></div></section>`;
-  setMeta(tTitle(T), tDesc(T));
+  setMeta(tTitle(T), tourSeo(T));
   runMap(view.querySelector(".d-main"), T.stops);
   return true;
 }
@@ -1709,7 +1770,7 @@ function pageRoute(slug){
       <p class="note">${tl("t.note")}</p></aside>
   </div>
   <section class="transfers view-sec"><div class="wrap"><div class="head"><h2>${tl("ui.allRoutes")}</h2></div><ul class="routes">${ROUTES.filter(x=>x!==R).map(routeRow).join("")}</ul></div></section>`;
-  setMeta(tl(R.k+".t"), tl(R.k+".d"));
+  setMeta(tl(R.k+".t"), descJoin(tl(R.k+".d"), tl("seo.route")));
   runMap(view.querySelector(".d-main"), R.stops);
   return true;
 }
@@ -1729,7 +1790,7 @@ function pageRoutes(){
 
 function pageGuides(){
   view.innerHTML = `<div class="list-hero" style="--img:url(\'https://images.unsplash.com/photo-1660562925534-3f6948ac654f?auto=format&fit=crop&w=1600&q=70\')"><div class="wrap">${backLink()}<h1>${tl("guides.t")}</h1><p>${tl("g.intro")}</p></div></div>
-  <section class="view-sec"><div class="wrap"><div class="tips">${[1,2,3,4].map(i=>`<div class="tip"><h3>${tl("g"+i+"t")}</h3><p>${tl("g"+i+"d")}</p></div>`).join("")}</div>
+  <section class="view-sec"><div class="wrap"><div class="tips">${[1,2,3,4].map(i=>`<div class="tip"><h2>${tl("g"+i+"t")}</h2><p>${tl("g"+i+"d")}</p></div>`).join("")}</div>
   <div class="head" style="margin-top:64px"><h2>${tl("routes.h2")}</h2><a class="more" href="${link("routes")}">${tl("routes.all")}</a></div><ul class="routes">${ROUTES.slice(0,3).map(routeRow).join("")}</ul></div></section>`;
 }
 
@@ -1742,7 +1803,7 @@ function pageContact(){
       <div class="contact-card">
         <p>📍 ${tl("f.address")}</p><p class="ic-row"><img src="${ICON.phone}" alt="" width="22" height="22"><a href="tel:+84931056777">${PHONE}</a></p>
         <p>✉ <a href="mailto:sontratourist.dn@gmail.com">sontratourist.dn@gmail.com</a></p><p>✉ <a href="mailto:info@sontratourist.com">info@sontratourist.com</a></p>
-        <h3 style="font:800 1.2rem var(--display);margin:22px 0 12px">${tl("f.scan")}</h3>
+        <h2 style="font:800 1.2rem var(--display);margin:22px 0 12px">${tl("f.scan")}</h2>
         <div class="qr"><a href="https://wa.me/qr/WPYJ73KJZCI4F1?s=r"><img src="${OP("IMG_6200.jpeg")}" alt="WhatsApp QR"><span class="ic-row"><img src="${ICON.whatsapp}" alt="" width="18" height="18">WhatsApp</span></a><a href="https://zaloapp.com/qr/p/1jusj0gyvunuc"><img src="${OP("IMG_6201.jpeg")}" alt="Zalo QR"><span class="ic-row"><img src="${ICON.zalo}" alt="" width="18" height="18">Zalo</span></a></div>
       </div>
       <div class="d-main">${mapShell(tl("f.address"))}</div>
@@ -1752,8 +1813,13 @@ function pageContact(){
 
 function setMeta(title, desc){
   document.title = title + " | Sơn Trà Tourist";
-  const m = document.querySelector('meta[name="description"]'); if (m && desc) m.content = desc.replace(/<[^>]+>/g, "");
+  if (!desc) return;
+  const d = desc.replace(/<[^>]+>/g, "");
+  ['meta[name="description"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]'].forEach(q => { const m = document.querySelector(q); if (m) m.content = d; });
 }
+/* Join two description sentences (Chinese runs on without a space) */
+const descJoin = (a, b) => [a, b].filter(Boolean).join(current === "zh" ? "" : " ");
+const tourSeo = T => descJoin(tDesc(T).replace(/<[^>]+>/g, ""), tl("seo.tour").replace("{from}", T.price ? tl("seo.from").replace("{p}", T.price) : ""));
 const ph = (label) => SHOW_PLACEHOLDERS ? `<div class="needed"><b>Content needed:</b> ${label}</div>` : "";
 /* Fill these in per tour (see CONTENT-NEEDED.md). Empty fields show a placeholder until filled. */
 const TOUR_INFO = {
@@ -1787,14 +1853,15 @@ function route(){
   const anchor = h && !h.startsWith("#/") ? h.slice(1) : "";
   let shown = true;
   animToken++;
+  document.querySelector(".skip")?.setAttribute("href", page ? "#view" : "#main");   // skip link goes to the visible content
   if (page.startsWith("tour/")) shown = pageTour(page.slice(5));
   else if (page.startsWith("route/")) shown = pageRoute(page.slice(6));
-  else if (page === "tours"){ pageTours(); setMeta(tl("ui.allTours"), tl("priv.p")); }
-  else if (page === "routes"){ pageRoutes(); setMeta(tl("ui.allRoutes"), tl("ui.vehicles")); }
-  else if (page === "guides"){ pageGuides(); setMeta(tl("guides.t"), tl("g.intro")); }
-  else if (page === "contact"){ pageContact(); setMeta(tl("nav.contact"), tl("chat.p")); }
-  else if (page === "privacy"){ pagePrivacy(); setMeta(tl("f.privacy"), ""); }
-  else if (page === "memories" && window.pageMemories){ pageMemories(); setMeta(tl("mem.title"), tl("mem.p")); }
+  else if (page === "tours"){ pageTours(); setMeta(tl("ui.allTours"), descJoin(tl("priv.p"), tl("seo.tours"))); }
+  else if (page === "routes"){ pageRoutes(); setMeta(tl("ui.allRoutes"), descJoin(tl("seo.routes"), tl("ui.vehicles"))); }
+  else if (page === "guides"){ pageGuides(); setMeta(tl("guides.t"), descJoin(tl("g.intro"), tl("seo.guides"))); }
+  else if (page === "contact"){ pageContact(); setMeta(tl("nav.contact"), descJoin(tl("chat.p"), tl("seo.contact"))); }
+  else if (page === "privacy"){ pagePrivacy(); setMeta(tl("f.privacy"), tl("seo.privacy")); }
+  else if (page === "memories" && window.pageMemories){ pageMemories(); setMeta(tl("mem.title"), descJoin(tl("mem.p"), tl("seo.mem"))); }
   else shown = false;
   home.hidden = shown; view.hidden = !shown;
   if (shown){ window.scrollTo(0, 0); view.querySelector("h1")?.setAttribute("tabindex","-1"); }
@@ -1901,7 +1968,7 @@ route();
     { seats:"16", label:"fleet.c16", text:"t.s16", radio:"s16", cars:[{name:"Ford Transit", photos:["transitb_1","transitb_2","transitb_3","transitb_4","transitb_5","transitb_6","transitb_7","transitw_1"]}] }
   ];
   const own = k => (window.OWN_DATA || {})[k] || "";
-  function fillOwn(root){ (root || document).querySelectorAll("img[data-own]").forEach(im => { const u = own(im.dataset.own); if (u && im.getAttribute("src") !== u) im.src = u; }); }
+  function fillOwn(root){ (root || document).querySelectorAll("img[data-own]").forEach(im => { const u = own(im.dataset.own); if (u && im.getAttribute("src") !== u){ respImg(im, u, im.closest(".fl-thumbs") ? "54px" : "(max-width: 600px) 90vw, 380px"); im.src = u; } }); }
   const grid = document.querySelector("#fleet .fl-grid");
   function render(){
     if (!grid) return;
@@ -1948,7 +2015,7 @@ route();
   const label = m => m.place ? tl(PLACE_KEY[m.place]) : tl(CAT_KEY[m.cat]);
   const tilt = i => ["-4deg","3deg","-2deg","4deg","-3deg","2deg","-1deg","3.5deg"][i % 8];
   const pol = (m, i, list) => `<button type="button" class="pol" style="--r:${tilt(i)}" data-mem="${m.id}" data-list="${list}" aria-label="${m.video ? tl("mem.play") + ": " : ""}${label(m)}">
-      <img src="${src(m)}" alt="" loading="lazy">${m.video ? '<span class="play" aria-hidden="true">▶</span>' : ""}<span class="cap">${label(m)}</span></button>`;
+      <img src="${src(m)}"${RESP(src(m), list === "page" ? "(max-width: 600px) 96vw, 290px" : "184px")} alt="" loading="lazy">${m.video ? '<span class="play" aria-hidden="true">▶</span>' : ""}<span class="cap">${label(m)}</span></button>`;
 
   /* spread categories so neighbours differ */
   const mixed = (() => { const by = {}; MEM.forEach(m => (by[m.cat] = by[m.cat] || []).push(m)); const out = []; let more = true;
