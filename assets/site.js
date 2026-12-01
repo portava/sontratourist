@@ -1253,18 +1253,20 @@ const lmName = k => tl(LM[k][2]);
 const tourCard = T => `<a class="tour" href="${link("tour/"+T.slug)}"><div class="img"><img src="${T.img.replace('w=1600','w=900')}" alt="" loading="lazy"></div><h3>${tTitle(T)}</h3><p>${tDesc(T)}</p><div class="price">${tPrice(T)}</div></a>`;
 const routeRow = R => `<li><a href="${link("route/"+R.slug)}"><img class="thumb" src="${R.img.replace('w=1600','w=400')}" alt="" loading="lazy"><b>${tl(R.k+".t")}</b><span>${tl(R.k+".d")}</span><em>${tl("routes.more")}</em></a></li>`;
 const backLink = () => `<a class="back" href="${link("")}">← ${tl("ui.back")}</a>`;
-const mapShell = (label) => `<div class="mapbox"><svg class="map" role="img" aria-label="${label}"></svg><div class="now" aria-live="polite"></div><button class="replay" type="button">↻ ${tl("ui.replay")}</button></div><p class="map-note">${tl("ui.approx")}</p>`;
+const mapShell = (label) => `<div class="mapbox"><svg class="map" role="img" aria-label="${label}"></svg><div class="now" aria-live="polite"></div><button class="replay" type="button">↻ ${tl("ui.replay")}</button><p class="credit">${MAP_CREDIT}</p></div><p class="map-note">${tl("ui.approx")}</p>`;
 const stopList = keys => `<ol class="stops">${keys.map((k,i)=>`<li data-i="${i}"><span class="n">${i+1}</span><img class="sthumb" data-lm="${k}" alt=""><div class="sbody"><b class="nm">${lmName(k)}</b><p>${tl("lmd."+k)}</p></div></li>`).join("")}</ol>`;
 
 /* ---- Map drawing ---- */
 const COAST = [[16.75,107.40],[16.56,107.64],[16.45,107.78],[16.37,107.90],[16.32,107.98],[16.29,108.06],[16.22,108.12],[16.19,108.15],[16.13,108.145],[16.115,108.135],[16.085,108.17],[16.075,108.20],[16.085,108.22],[16.10,108.245],[16.13,108.255],[16.15,108.29],[16.135,108.33],[16.11,108.335],[16.095,108.30],[16.098,108.265],[16.08,108.25],[16.06,108.248],[16.03,108.258],[16.0,108.276],[15.95,108.30],[15.93,108.33],[15.90,108.37],[15.87,108.405],[15.80,108.45],[15.60,108.55]];
 const SEA = COAST.concat([[15.2,109.8],[17.3,109.8],[17.3,107.40]]);
 const NS = "http://www.w3.org/2000/svg";
+const TILE_URL = "https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png?key=cb1_5jc8_1_f7c4ef310779fc72287dd1dd";
+const MAP_CREDIT = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>';
 let animToken = 0;
 
 function drawMap(svg, keys){
-  const cosL = Math.cos(16 * Math.PI / 180);
-  const P = ([la, ln]) => [ln * cosL, -la];
+  /* Web Mercator, scaled so 1 unit = 1 degree of longitude: matches the street map tiles */
+  const P = ([la, ln]) => [ln, -(180 / Math.PI) * Math.log(Math.tan(Math.PI / 4 + la * Math.PI / 360))];
   const raw = keys.map(k => P(LM[k]));
   let minX = Math.min(...raw.map(p=>p[0])), maxX = Math.max(...raw.map(p=>p[0]));
   let minY = Math.min(...raw.map(p=>p[1])), maxY = Math.max(...raw.map(p=>p[1]));
@@ -1289,8 +1291,18 @@ function drawMap(svg, keys){
     const seg = ` C${c1} ${c2} ${p2}`;
     d += seg; segs.push(`M${p1}` + seg);
   }
-  svg.innerHTML = `<polygon class="sea" points="${poly(SEA)}"/><polyline class="coast" points="${poly(COAST)}"/>`
-    + (pts.length > 1 ? `<path class="route" d="${d}"/><path class="trail" d="${d}"/>` : "")
+  /* Street map tiles covering the view. Zoom is picked so each tile is ~200 map units wide. */
+  const left = cx - sx/2, top = cy - sy/2;
+  const z = Math.max(5, Math.min(17, Math.round(Math.log2(360 * k / 200)))), n = 2 ** z, ts = 360 / n * k;
+  const tx0 = Math.floor((left + 180) / 360 * n), tx1 = Math.floor((left + sx + 180) / 360 * n);
+  const ty0 = Math.floor((top / 360 + .5) * n), ty1 = Math.floor(((top + sy) / 360 + .5) * n);
+  let tiles = "";
+  for (let ty = ty0; ty <= ty1; ty++) for (let tx = tx0; tx <= tx1; tx++){
+    const x = (tx / n * 360 - 180 - left) * k, y = ((ty / n - .5) * 360 - top) * k;
+    tiles += `<image href="${TILE_URL.replace("{z}", z).replace("{x}", tx).replace("{y}", ty)}" x="${x.toFixed(2)}" y="${y.toFixed(2)}" width="${(ts + .6).toFixed(2)}" height="${(ts + .6).toFixed(2)}" preserveAspectRatio="none"/>`;
+  }
+  svg.innerHTML = `<polygon class="sea" points="${poly(SEA)}"/><polyline class="coast" points="${poly(COAST)}"/><g class="tiles">${tiles}</g>`
+    + (pts.length > 1 ? `<path class="case" d="${d}"/><path class="route" d="${d}"/><path class="trail" d="${d}"/>` : "")
     + pts.map((p,i)=>`<g class="mk" data-i="${i}" transform="translate(${p})"><circle r="11"/><text>${i+1}</text></g>`).join("")
     + `<circle class="halo" r="9" cx="${pts[0][0]}" cy="${pts[0][1]}"/><g class="car" transform="translate(${pts[0]})">${CAR}</g>`;
   const lens = segs.map(sd => { const tmp = document.createElementNS(NS,"path"); tmp.setAttribute("d", sd); svg.appendChild(tmp); const L = tmp.getTotalLength(); tmp.remove(); return L; });
