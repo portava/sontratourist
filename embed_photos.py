@@ -46,7 +46,7 @@ for key, path in wiki.items():
     try:
         meta = json.loads(get(f"https://{lang}.wikipedia.org/api/rest_v1/page/summary/{urllib.parse.quote(title)}")[0]) if not FAKE else {"thumbnail": {"source": "x/320px-y.jpg"}}
         th = (meta.get("thumbnail") or {}).get("source"); orig = (meta.get("originalimage") or {}).get("source")
-        for u in [th and re.sub(r'/\d+px-', '/1000px-', th), orig, th]:
+        for u in [th and re.sub(r'/\d+px-', '/960px-', th), orig, th]:
             if not u: continue
             try: embed["wiki:" + key] = data_uri(u); print("ok    wiki", key); break
             except Exception: continue
