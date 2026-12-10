@@ -615,3 +615,10 @@ footer p{font-weight:300}
   .btn{letter-spacing:.1em;padding:15px 14px}
 }
 .needed{overflow-wrap:anywhere}
+/* hidden radio buttons must not widen the page on phones */
+.seats{position:relative}
+.seats input{width:1px;height:1px;margin:0;padding:0;left:0;top:0}
+/* long Chinese/Korean headings with no spaces must wrap instead of widening the page */
+:lang(zh) h1,:lang(ko) h1,:lang(zh) h2,:lang(ko) h2,:lang(zh) h3,:lang(ko) h3,:lang(zh) .path b,:lang(ko) .path b{word-break:normal;overflow-wrap:anywhere}
+@media (max-width:900px){.d-body{grid-template-columns:minmax(0,1fr);gap:40px;padding:56px 0 72px}.d-card{position:static}}
+@media (max-width:600px){.mem-grid{columns:2 140px;column-gap:16px}.mem-grid .pol{max-width:100%}.mem-filters button{padding:7px 12px}}
