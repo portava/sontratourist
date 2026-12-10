@@ -22,6 +22,7 @@ window.I18N = {
 "nav.tours": "Private tours",
 "nav.guides": "Travel guides",
 "nav.contact": "Contact",
+"nav.menu": "Menu",
 "hero.since": "Private drivers in Da Nang since 2015",
 "hero.h1": "Land at DAD. We'll take it from there.",
 "hero.lede": "Private airport transfers to Hoi An and Da Nang hotels, plus tailor-made tours across Central Vietnam, in 4, 7 or 16-seat vehicles.",
@@ -237,6 +238,7 @@ window.I18N = {
 "nav.tours": "Tour riêng",
 "nav.guides": "Cẩm nang du lịch",
 "nav.contact": "Liên hệ",
+"nav.menu": "Menu",
 "hero.since": "Xe riêng tại Đà Nẵng từ năm 2015",
 "hero.h1": "Hạ cánh tại DAD. Phần còn lại để chúng tôi lo.",
 "hero.lede": "Đưa đón sân bay bằng xe riêng đến Hội An và khách sạn Đà Nẵng, cùng các tour thiết kế riêng khắp miền Trung, với xe 4, 7 hoặc 16 chỗ.",
@@ -452,6 +454,7 @@ window.I18N = {
 "nav.tours": "私人旅游",
 "nav.guides": "旅行指南",
 "nav.contact": "联系我们",
+"nav.menu": "菜单",
 "hero.since": "自2015年起在岘港提供专车服务",
 "hero.h1": "落地岘港机场，接下来交给我们。",
 "hero.lede": "提供岘港机场至会安及岘港酒店的专车接送，以及越南中部定制私人游，可选4座、7座或16座车型。",
@@ -667,6 +670,7 @@ window.I18N = {
 "nav.tours": "Индивидуальные туры",
 "nav.guides": "Путеводители",
 "nav.contact": "Контакты",
+"nav.menu": "Меню",
 "hero.since": "Частные водители в Дананге с 2015 года",
 "hero.h1": "Прилетайте в Дананг. Дальше — наша забота.",
 "hero.lede": "Индивидуальные трансферы из аэропорта в Хойан и отели Дананга, а также туры по Центральному Вьетнаму на автомобилях на 4, 7 или 16 мест.",
@@ -882,6 +886,7 @@ window.I18N = {
 "nav.tours": "프라이빗 투어",
 "nav.guides": "여행 가이드",
 "nav.contact": "문의",
+"nav.menu": "메뉴",
 "hero.since": "2015년부터 다낭 전용 차량 서비스",
 "hero.h1": "다낭 공항에 도착하면, 나머지는 저희가 맡겠습니다.",
 "hero.lede": "다낭 공항에서 호이안과 다낭 호텔까지 전용 차량으로 모시고, 베트남 중부 맞춤 프라이빗 투어도 운영합니다. 4인승, 7인승, 16인승 차량을 선택할 수 있습니다.",
@@ -2097,4 +2102,35 @@ route();
   renderWall();
   const _set = setLang; setLang = function(l){ _set(l); renderWall(); };
   if ((SITE && SITE.page === "memories") || location.hash === "#/memories") route();
+})();
+
+;
+
+/* ---- Premium header and scroll reveal ---- */
+(function(){
+  const hdr = document.querySelector("header"), btn = hdr && hdr.querySelector(".menu-btn"), nav = document.getElementById("mainnav");
+  if (!hdr) return;
+  const onScroll = () => hdr.classList.toggle("solid", window.scrollY > 40);
+  window.addEventListener("scroll", onScroll, { passive:true }); onScroll();
+  const setOpen = open => { hdr.classList.toggle("open", open); if (btn) btn.setAttribute("aria-expanded", open); };
+  if (btn) btn.addEventListener("click", () => setOpen(!hdr.classList.contains("open")));
+  if (nav) nav.addEventListener("click", e => { if (e.target.closest("a")) setOpen(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && hdr.classList.contains("open")){ setOpen(false); btn && btn.focus(); } });
+  document.addEventListener("click", e => { if (hdr.classList.contains("open") && !hdr.contains(e.target)) setOpen(false); });
+
+  // Fade sections in as they scroll into view. Skipped for reduced motion and old browsers.
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const SEL = ".head,.ex-head,.path,.fl-card,.tour,.love,.routes li,.guides,.app,.tip,.contact-card,.d-main>*,.d-card,footer .grid>div";
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin:"0px 0px -6% 0px" });
+  const mark = () => document.querySelectorAll(SEL).forEach(el => {
+    if (el.classList.contains("rv")) return;
+    const r = el.getBoundingClientRect();
+    el.classList.add("rv");
+    if (el.matches(".path,.fl-card,.tour,.app,.tip")) el.style.transitionDelay = ([...el.parentNode.children].indexOf(el) % 4) * 90 + "ms";
+    if (r.top < innerHeight && r.bottom > 0) el.classList.add("in");   // already on screen: show at once
+    else io.observe(el);
+  });
+  document.documentElement.classList.add("rv-on");
+  mark();
+  let q = 0; new MutationObserver(() => { if (!q) q = requestAnimationFrame(() => { q = 0; mark(); }); }).observe(document.body, { childList:true, subtree:true });
 })();
