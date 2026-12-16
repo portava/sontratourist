@@ -83,7 +83,10 @@
         </div>
         <div class="row">
           <div><label for="date" data-i18n="t.date">Дата</label><input type="date" id="date"></div>
-          <div><label for="flight" data-i18n="t.flight">Рейс или время</label><input id="flight" data-i18n-ph="t.ph" placeholder="напр. VN123, 14:30"></div>
+          <div><label for="time" data-i18n="t.time">Время подачи</label><input type="time" id="time" step="300" required></div>
+        </div>
+        <div class="row row-1">
+          <div><label for="flight" data-i18n="t.flight">Номер рейса (необязательно)</label><input id="flight" data-i18n-ph="t.ph" placeholder="напр. VN123" autocomplete="off"></div>
         </div>
         <fieldset>
           <legend data-i18n="t.vehicle">Автомобиль</legend>

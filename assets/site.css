@@ -777,3 +777,4 @@ footer p{font-weight:300}
 .bk-sum dd{white-space:pre-line}
 .ti-flex{margin:0 0 12px;padding:10px 14px;border-left:2px solid var(--lantern);background:color-mix(in srgb,var(--lantern) 8%,transparent);font-size:.92rem}
 .ti-flex a{color:var(--gold-ink);font-weight:600;white-space:nowrap}
+.row-1{grid-template-columns:1fr}

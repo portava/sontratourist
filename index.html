@@ -83,7 +83,10 @@
         </div>
         <div class="row">
           <div><label for="date" data-i18n="t.date">Pickup date</label><input type="date" id="date"></div>
-          <div><label for="flight" data-i18n="t.flight">Flight or time</label><input id="flight" data-i18n-ph="t.ph" placeholder="e.g. VN123, 14:30"></div>
+          <div><label for="time" data-i18n="t.time">Pickup time</label><input type="time" id="time" step="300" required></div>
+        </div>
+        <div class="row row-1">
+          <div><label for="flight" data-i18n="t.flight">Flight number (optional)</label><input id="flight" data-i18n-ph="t.ph" placeholder="e.g. VN123" autocomplete="off"></div>
         </div>
         <fieldset>
           <legend data-i18n="t.vehicle">Vehicle</legend>

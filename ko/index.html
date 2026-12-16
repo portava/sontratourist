@@ -83,7 +83,10 @@
         </div>
         <div class="row">
           <div><label for="date" data-i18n="t.date">픽업 날짜</label><input type="date" id="date"></div>
-          <div><label for="flight" data-i18n="t.flight">항공편 또는 시간</label><input id="flight" data-i18n-ph="t.ph" placeholder="예: VN123, 14:30"></div>
+          <div><label for="time" data-i18n="t.time">픽업 시간</label><input type="time" id="time" step="300" required></div>
+        </div>
+        <div class="row row-1">
+          <div><label for="flight" data-i18n="t.flight">항공편 번호 (선택)</label><input id="flight" data-i18n-ph="t.ph" placeholder="예: VN123" autocomplete="off"></div>
         </div>
         <fieldset>
           <legend data-i18n="t.vehicle">차량</legend>

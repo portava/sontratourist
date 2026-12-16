@@ -35,8 +35,9 @@ window.I18N = {
 "t.to": "To",
 "t.swap": "Swap pickup and drop-off",
 "t.date": "Pickup date",
-"t.flight": "Flight or time",
-"t.ph": "e.g. VN123, 14:30",
+"t.time": "Pickup time",
+"t.flight": "Flight number (optional)",
+"t.ph": "e.g. VN123",
 "t.vehicle": "Vehicle",
 "t.s4": "seats, 1–3 guests",
 "t.s7": "seats, up to 6",
@@ -251,8 +252,9 @@ window.I18N = {
 "t.to": "Điểm đến",
 "t.swap": "Đổi điểm đón và điểm đến",
 "t.date": "Ngày đón",
-"t.flight": "Chuyến bay hoặc giờ",
-"t.ph": "VD: VN123, 14:30",
+"t.time": "Giờ đón",
+"t.flight": "Số hiệu chuyến bay (không bắt buộc)",
+"t.ph": "VD: VN123",
 "t.vehicle": "Loại xe",
 "t.s4": "chỗ, 1–3 khách",
 "t.s7": "chỗ, tối đa 6 khách",
@@ -467,8 +469,9 @@ window.I18N = {
 "t.to": "目的地",
 "t.swap": "交换出发地和目的地",
 "t.date": "接送日期",
-"t.flight": "航班号或时间",
-"t.ph": "例如 VN123, 14:30",
+"t.time": "接送时间",
+"t.flight": "航班号（选填）",
+"t.ph": "例如 VN123",
 "t.vehicle": "车型",
 "t.s4": "座，1–3人",
 "t.s7": "座，最多6人",
@@ -683,8 +686,9 @@ window.I18N = {
 "t.to": "Куда",
 "t.swap": "Поменять местами",
 "t.date": "Дата",
-"t.flight": "Рейс или время",
-"t.ph": "напр. VN123, 14:30",
+"t.time": "Время подачи",
+"t.flight": "Номер рейса (необязательно)",
+"t.ph": "напр. VN123",
 "t.vehicle": "Автомобиль",
 "t.s4": "места, 1–3 гостя",
 "t.s7": "мест, до 6 гостей",
@@ -899,8 +903,9 @@ window.I18N = {
 "t.to": "도착",
 "t.swap": "출발지와 도착지 바꾸기",
 "t.date": "픽업 날짜",
-"t.flight": "항공편 또는 시간",
-"t.ph": "예: VN123, 14:30",
+"t.time": "픽업 시간",
+"t.flight": "항공편 번호 (선택)",
+"t.ph": "예: VN123",
 "t.vehicle": "차량",
 "t.s4": "인승, 1–3명",
 "t.s7": "인승, 최대 6명",
@@ -1200,9 +1205,10 @@ function sendWA(e){
   e.preventDefault();
   const seats = document.querySelector('input[name="seats"]:checked').value;
   const date = document.getElementById("date").value || "TBC";
-  const flight = document.getElementById("flight").value || "TBC";
+  const time = document.getElementById("time").value || "TBC";
+  const flight = document.getElementById("flight").value || "-";
   const en = i => t(PLACE_KEYS[i], "en");
-  const msg = `Hello Son Tra Tourist, I'd like a private car.\nFrom: ${en(from.selectedIndex)}\nTo: ${en(to.selectedIndex)}\nDate: ${date}\nFlight/time: ${flight}\nVehicle: ${seats}\nPreferred language: ${LANG_NAMES[current]}\n\n${t("wa.greet", current)}`;
+  const msg = `Hello Son Tra Tourist, I'd like a private car.\nFrom: ${en(from.selectedIndex)}\nTo: ${en(to.selectedIndex)}\nDate: ${date}\nPickup time: ${time}\nFlight: ${flight}\nVehicle: ${seats}\nPreferred language: ${LANG_NAMES[current]}\n\n${t("wa.greet", current)}`;
   window.open("https://wa.me/84931056777?text=" + encodeURIComponent(msg), "_blank", "noopener");
 }
 

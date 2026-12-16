@@ -83,7 +83,10 @@
         </div>
         <div class="row">
           <div><label for="date" data-i18n="t.date">Ngày đón</label><input type="date" id="date"></div>
-          <div><label for="flight" data-i18n="t.flight">Chuyến bay hoặc giờ</label><input id="flight" data-i18n-ph="t.ph" placeholder="VD: VN123, 14:30"></div>
+          <div><label for="time" data-i18n="t.time">Giờ đón</label><input type="time" id="time" step="300" required></div>
+        </div>
+        <div class="row row-1">
+          <div><label for="flight" data-i18n="t.flight">Số hiệu chuyến bay (không bắt buộc)</label><input id="flight" data-i18n-ph="t.ph" placeholder="VD: VN123" autocomplete="off"></div>
         </div>
         <fieldset>
           <legend data-i18n="t.vehicle">Loại xe</legend>
