@@ -72,6 +72,10 @@
         <div class="f wide"><label for="bk-d_tour">Tour</label><select id="bk-d_tour" name="d_tour" required=""><option value="">Chọn…</option><option value="da-nang-city-tour">Tour thành phố Đà Nẵng</option><option value="hoi-an-city-tour">Tour Hội An</option><option value="hue-city-tour">Tour Huế</option><option value="ba-na-hills-tour-ghep">Bà Nà Hills, tour ghép</option><option value="nui-than-tai-tour">Núi Thần Tài – Tour trong ngày</option></select></div>
         <div class="f wide bk-pk" hidden=""><span class="lbl" id="bk-pk-l">Gói dịch vụ</span><div class="bk-veh" role="radiogroup" aria-labelledby="bk-pk-l"><label><input type="radio" name="d_pk" value="premium" checked=""><b>Gói cao cấp</b><span>970,000₫</span></label><label><input type="radio" name="d_pk" value="standard"><b>Gói tiêu chuẩn / tiết kiệm</b><span>701,000₫ – 904,000₫</span></label></div></div>
         <div class="f "><label for="bk-d_date">Ngày đi</label><input id="bk-d_date" name="d_date" type="date" required="" min="2026-12-16"></div>
+        <div class="f "><label for="bk-d_time">Giờ đón</label><input id="bk-d_time" name="d_time" type="time" required="" step="300" data-slug=""></div>
+        <p class="note wide bk-shared" hidden="">Đây là tour ghép: giờ đón và thời gian tại mỗi điểm là yêu cầu của bạn. Lịch trình của đoàn do công ty xác nhận.</p>
+        <div class="f wide bk-stays" data-p="d" data-slug=""></div>
+        <div class="wide bk-plan" aria-live="polite"></div>
         <div class="f "><label for="bk-d_adults">Người lớn</label><input id="bk-d_adults" name="d_adults" type="number" min="1" max="60" step="1" value="2" inputmode="numeric"></div>
         <div class="f "><label for="bk-d_children">Trẻ em (giá trẻ em)</label><input id="bk-d_children" name="d_children" type="number" min="0" max="60" step="1" value="0" inputmode="numeric"></div>
         <div class="f "><label for="bk-d_infants">Trẻ nhỏ (miễn phí hoặc theo quy định)</label><input id="bk-d_infants" name="d_infants" type="number" min="0" max="60" step="1" value="0" inputmode="numeric"></div>
@@ -81,6 +85,8 @@
       <fieldset class="bk-g" data-g="priv" hidden="" disabled=""><legend class="vh">Tour riêng nhiều ngày</legend><div class="bk-grid">
         <div class="f wide"><label for="bk-p_tour">Tour</label><select id="bk-p_tour" name="p_tour" required=""><option value="">Chọn…</option><option value="tour-rieng-2-ngay-1-dem">2 ngày 1 đêm</option><option value="tour-rieng-3-ngay-2-dem">3 ngày 2 đêm</option><option value="tour-rieng-4-ngay-3-dem-hue">4 ngày 3 đêm, Huế</option><option value="tour-rieng-4-ngay-3-dem-nui-than-tai">4 ngày 3 đêm, tắm khoáng nóng</option></select></div>
         <div class="f "><label for="bk-p_date">Ngày bắt đầu</label><input id="bk-p_date" name="p_date" type="date" required="" min="2026-12-16"></div>
+        <div class="f "><label for="bk-p_time">Giờ đón mỗi ngày</label><input id="bk-p_time" name="p_time" type="time" required="" step="300" value="08:00" data-slug=""></div>
+        <div class="f wide bk-stays" data-p="p" data-slug=""></div>
         <div class="f "><label for="bk-p_adults">Người lớn</label><input id="bk-p_adults" name="p_adults" type="number" min="1" max="60" step="1" value="4" inputmode="numeric"></div>
         <div class="f "><label for="bk-p_children">Trẻ em (giá trẻ em)</label><input id="bk-p_children" name="p_children" type="number" min="0" max="60" step="1" value="0" inputmode="numeric"></div>
         <div class="f "><label for="bk-p_infants">Trẻ nhỏ (miễn phí hoặc theo quy định)</label><input id="bk-p_infants" name="p_infants" type="number" min="0" max="60" step="1" value="0" inputmode="numeric"></div>

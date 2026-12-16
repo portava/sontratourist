@@ -366,7 +366,7 @@ function tourDetails(T){
     <h2>${tl("ti.h")}</h2>${lang !== current && tl("bk.enOnly") ? `<p class="note" lang="en">${tl("bk.enOnly")}</p>` : ""}
     <div lang="${HTML_LANG[lang]}">
     <p class="ti-intro">${esc(X.intro)}</p>
-    <h3>${tl("ti.sched")}</h3><ol class="sched">${X.schedule.map(s => `<li><time>${esc(s.time)}</time><span>${esc(s.text)}</span></li>`).join("")}</ol>
+    <h3>${tl("ti.sched")}</h3>${TOUR_PRICE[T.slug] ? `<p class="ti-flex">${tl("bk.flex")} <a href="${tourBookHref(T)}">${tl("bk.flexBtn")} →</a></p>` : ""}<ol class="sched">${X.schedule.map(s => `<li><time>${esc(s.time)}</time><span>${esc(s.text)}</span></li>`).join("")}</ol>
     ${X.note ? `<p class="note">${esc(X.note)}</p>` : ""}
     <div class="ti-cols"><div><h3>${tl("ti.incl")}</h3>${list(X.included)}</div><div><h3>${tl("ti.excl")}</h3>${list(X.excluded)}</div></div>
     ${X.child ? `<h3>${tl("bk.child.h")}</h3><p>${esc(X.child)}</p>` : ""}
@@ -427,6 +427,10 @@ function pageBook(){
         ${f("d_tour", "bk.tour", sel("d_tour", choose + dayTours.map(T => opt(T.slug, tTitle(T))).join(""), "required"), "wide")}
         <div class="f wide bk-pk"><span class="lbl" id="bk-pk-l">${tl("bk.package")}</span><div class="bk-veh" role="radiogroup" aria-labelledby="bk-pk-l">${["premium","standard"].map((k, i) => `<label><input type="radio" name="d_pk" value="${k}"${i ? "" : " checked"}><b>${tl("bk.pk."+k)}</b><span>${vnd(TOUR_PRICE["nui-than-tai-tour"].pk[k].a)}</span></label>`).join("")}</div></div>
         ${f("d_date", "bk.date", inp("d_date", "date", `required min="${today()}"`))}
+        ${f("d_time", "bk.time", inp("d_time", "time", 'required step="300"'))}
+        <p class="note wide bk-shared" hidden>${tl("bk.shared")}</p>
+        <div class="f wide bk-stays" data-p="d"></div>
+        <div class="wide bk-plan" aria-live="polite"></div>
         ${f("d_adults", "bk.adults", num("d_adults", 1, 2))}
         ${f("d_children", "bk.children", num("d_children", 0, 0))}
         ${f("d_infants", "bk.infants", num("d_infants", 0, 0))}
@@ -436,6 +440,8 @@ function pageBook(){
       <fieldset class="bk-g" data-g="priv" hidden><legend class="vh">${tl("bk.t.priv")}</legend><div class="bk-grid">
         ${f("p_tour", "bk.tour", sel("p_tour", choose + privTours.map(T => opt(T.slug, tTitle(T))).join(""), "required"), "wide")}
         ${f("p_date", "bk.c.start", inp("p_date", "date", `required min="${today()}"`))}
+        ${f("p_time", "bk.daily", inp("p_time", "time", 'required step="300" value="08:00"'))}
+        <div class="f wide bk-stays" data-p="p"></div>
         ${f("p_adults", "bk.adults", num("p_adults", 1, 4))}
         ${f("p_children", "bk.children", num("p_children", 0, 0))}
         ${f("p_infants", "bk.infants", num("p_infants", 0, 0))}
@@ -486,7 +492,15 @@ function pageBook(){
   if (qt && TOUR_PRICE[qt] !== undefined){
     const T = TOURS.find(x => x.slug === qt);
     if (T && TOUR_PRICE[qt] === null){ setType("custom"); form.elements.x_kind.value = "honey"; }
-    else if (T){ setType(T.kind === "day" ? "day" : "priv"); form.elements[T.kind === "day" ? "d_tour" : "p_tour"].value = qt; }
+    else if (T){
+      const pre = T.kind === "day" ? "d" : "p";
+      setType(T.kind === "day" ? "day" : "priv");
+      if (draft && draft[pre + "_tour"] !== qt){          // a different tour than the saved draft: start from its suggested times
+        form.elements[pre + "_time"].value = "";
+        Object.keys(draft).forEach(k => { if (k.startsWith(pre + "_stay_")) delete draft[k]; });
+      }
+      form.elements[pre + "_tour"].value = qt;
+    }
   } else if (qr){
     const R = ROUTES.find(x => x.slug === qr);
     if (R){ setType("car"); const m = ROUTE_RATE[R.k];
@@ -499,6 +513,37 @@ function pageBook(){
     }
   } else if (qrate && RATES.some(r => r.id === qrate)){ setType("car"); form.elements.c_rate.value = qrate; }
   else if (qtype && types.includes(qtype)){ setType(qtype); if (q.get("kind")) form.elements.x_kind.value = q.get("kind"); }
+
+  /* time at each stop: one select per stop, rebuilt when the tour changes */
+  const stayOf = (pre, slug) => { const T = TOURS.find(x => x.slug === slug); if (!T) return [];
+    const ks = T.stops.filter(k => !PICKUP_PTS.has(k)); if (pre === "d" && TOUR_PRICE[slug]) ks.push("_lunch");
+    return ks.map(k => { const el = form.elements[`${pre}_stay_${k}`]; return [k, el ? +el.value : defStay(k)]; }); };
+  function renderStays(pre){
+    const box = form.querySelector(`.bk-stays[data-p="${pre}"]`), slug = val(pre + "_tour");
+    if (box.dataset.slug === slug) return;
+    const keep = {}; box.querySelectorAll("select").forEach(el => keep[el.name] = el.value);
+    box.dataset.slug = slug;
+    const T = TOURS.find(x => x.slug === slug);
+    if (!T){ box.innerHTML = ""; return; }
+    const rows = stayOf(pre, slug).map(([k]) => {
+      const name = `${pre}_stay_${k}`, v = +(keep[name] || (draft && draft[name]) || defStay(k));
+      const opts = (STAY_OPTS.includes(v) ? STAY_OPTS : STAY_OPTS.concat(v).sort((a, b) => a - b))
+        .map(m => `<option value="${m}"${m === v ? " selected" : ""}>${m ? fmtDur(m, current) : tl(k === "_lunch" ? "bk.noLunch" : "bk.skip")}</option>`).join("");
+      return `<div class="bk-stay"><label for="bk-${name}">${k === "_lunch" ? tl("bk.lunch") : esc(lmName(k))}</label><select id="bk-${name}" name="${name}">${opts}</select></div>`;
+    }).join("");
+    box.innerHTML = `<span class="lbl">${tl("bk.stays.h")}</span><p class="note">${tl("bk.stays.p")}</p><div class="bk-stay-list">${rows}</div>`;
+  }
+  function renderPlan(){
+    const box = form.querySelector(".bk-plan"), slug = val("d_tour");
+    const plan = planDay(slug, val("d_time"), stayOf("d", slug));
+    if (!plan){ box.innerHTML = ""; return; }
+    box.innerHTML = `<h2>${tl("bk.plan.h")}</h2><ol class="bk-tl">${plan.rows.map(r => r.kind === "drive"
+      ? `<li class="drv"><span></span><span>${tl("bk.plan.drive").replace("{m}", fmtDur(r.t1 - r.t0, current))}</span></li>`
+      : `<li class="tl-${r.kind}"><time>${hhmm(r.t0)}${r.t1 !== r.t0 ? "–" + hhmm(r.t1) : ""}</time><span>${esc(planLabel(r, current))}</span></li>`).join("")}</ol>
+      <p class="bk-tl-total">${tl("bk.plan.total").replace("{t}", fmtDur(plan.end - plan.start, current))}</p>
+      <p class="note">${tl("bk.plan.note")}</p>`;
+  }
+  loadRoads().then(() => { if (view.contains(form)) renderSummary(); });
 
   /* everything shown on the summary and in the messages */
   function compute(lang){
@@ -521,7 +566,10 @@ function pageBook(){
       add("bk.tour", tourName(slug));
       let pa = P && P.a, pc = P && P.c;
       if (P && P.pk){ const pk = (form.querySelector('input[name="d_pk"]:checked') || {}).value || "premium"; add("bk.package", L("bk.pk." + pk)); pa = P.pk[pk].a; pc = P.pk[pk].c; }
-      add("bk.date", val("d_date")); add("bk.adults", a); add("bk.children", c); if (int("d_infants")) add("bk.infants", int("d_infants"));
+      add("bk.date", val("d_date")); add("bk.time", val("d_time"));
+      const plan = planDay(slug, val("d_time"), stayOf("d", slug));
+      if (plan) add("bk.plan.h", plan.rows.map(r => r.kind === "drive" ? null : `${hhmm(r.t0)}${r.t1 !== r.t0 ? "–" + hhmm(r.t1) : ""} ${planLabel(r, lang)}`).filter(Boolean).join("\n") + "\n" + t("bk.plan.total", lang).replace("{t}", fmtDur(plan.end - plan.start, lang)));
+      add("bk.adults", a); add("bk.children", c); if (int("d_infants")) add("bk.infants", int("d_infants"));
       add("bk.hotel", val("d_hotel"));
       if (P){
         const sumOf = (x, n) => Array.isArray(x) ? x.map(v => v * n) : x * n;
@@ -531,7 +579,10 @@ function pageBook(){
       }
     } else if (k === "priv"){
       const slug = val("p_tour"), P = TOUR_PRICE[slug], a = int("p_adults"), c = int("p_children");
-      add("bk.tour", tourName(slug)); add("bk.c.start", val("p_date")); add("bk.adults", a); add("bk.children", c);
+      add("bk.tour", tourName(slug)); add("bk.c.start", val("p_date")); add("bk.daily", val("p_time"));
+      const st = stayOf("p", slug);
+      if (st.length) add("bk.stays.h", st.map(([k, m]) => `${t(LM[k][2], lang)}: ${m ? fmtDur(m, lang) : t("bk.skip", lang)}`).join("\n"));
+      add("bk.adults", a); add("bk.children", c);
       if (int("p_infants")) add("bk.infants", int("p_infants"));
       add("bk.arrive", val("p_arrive"));
       if (P){
@@ -555,6 +606,13 @@ function pageBook(){
     form.querySelector(".bk-other").hidden = val("c_rate") !== "other";
     form.elements.c_other.required = val("c_rate") === "other";
     form.querySelector(".bk-pk").hidden = val("d_tour") !== "nui-than-tai-tour";
+    form.querySelector(".bk-shared").hidden = val("d_tour") !== "ba-na-hills-tour-ghep";
+    ["d", "p"].forEach(pre => {
+      const slug = val(pre + "_tour"), tm = form.elements[pre + "_time"];
+      if (slug && tm.dataset.slug !== slug && (!tm.value || tm.dataset.auto)){ tm.value = PICKUP_TIME[slug] || "08:00"; tm.dataset.auto = "1"; }
+      tm.dataset.slug = slug; renderStays(pre);
+    });
+    renderPlan();
     const P = TOUR_PRICE[val("p_tour")];
     form.querySelector(".bk-min4").classList.toggle("warn", !!(P && int("p_adults") < P.min));
     const rate = RATES.find(r => r.id === val("c_rate"));
@@ -578,6 +636,7 @@ function pageBook(){
     });
     store.set(DRAFT, d);
   }
+  ["d_time", "p_time"].forEach(n => form.elements[n].addEventListener("input", e => delete e.target.dataset.auto));
   form.addEventListener("input", () => { renderSummary(); saveDraft(); });
   form.addEventListener("change", () => { renderSummary(); saveDraft(); });
   renderSummary();
@@ -649,3 +708,98 @@ function pageBook(){
     done.querySelector("h2").focus(); window.scrollTo(0, view.querySelector(".bk").offsetTop - 90);
   }
 }
+
+
+/* ---- Pickup time and time at each stop ---- */
+/* Suggested pickup times and stays, taken from the sample schedules on sontratourist.com */
+const PICKUP_TIME = { "da-nang-city-tour":"08:00", "hoi-an-city-tour":"08:00", "hue-city-tour":"07:00", "ba-na-hills-tour-ghep":"07:30", "nui-than-tai-tour":"08:00" };
+const STAY = { linhung:60, marble:90, hanmarket:60, dncity:15, mykhe:60, thanhha:60, baymau:75, hoian:150, haivan:30, lapan:30,
+  imperial:120, thienmu:45, khaidinh:75, banacable:30, golden:60, gardens:60, french:90, bana:360, thantai:300, _lunch:60 };
+const STAY_OPTS = [0, 15, 30, 45, 60, 75, 90, 120, 150, 180, 240, 300, 360, 420];
+const PICKUP_PTS = new Set(["dad", "dnhotel", "hoianhotel"]);
+const SUMMIT = new Set(["bana", "golden", "gardens", "french"]);
+const defStay = k => STAY[k] || 60;
+const hhmm = m => { m = ((Math.round(m) % 1440) + 1440) % 1440; return String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); };
+const fmtDur = (min, lang) => { const h = Math.floor(min / 60), m = min % 60;
+  return [h ? t("bk.dur.h", lang).replace("{h}", h) : "", m ? t("bk.dur.m", lang).replace("{m}", m) : ""].filter(Boolean).join(" ") || t("bk.dur.m", lang).replace("{m}", 0); };
+const planLabel = (r, lang) => r.kind === "pick" ? t("bk.plan.pickup", lang) : r.kind === "back" ? t("bk.plan.back", lang) : r.k === "_lunch" ? t("bk.lunch", lang) : t(LM[r.k][2], lang);
+
+/* drive times from the real road lines in roads.json (also used by the maps) */
+let ROADS = null, roadsP = null;
+function loadRoads(){
+  if (!roadsP) roadsP = fetch((window.SITE ? SITE.base : "") + "assets/roads.json").then(r => r.ok ? r.json() : {}).catch(() => ({})).then(j => ROADS = j);
+  return roadsP;
+}
+const kmBetween = (a, b) => { const R = 6371, r = Math.PI / 180, dLa = (b[1] - a[1]) * r, dLo = (b[0] - a[0]) * r;
+  const x = Math.sin(dLa / 2) ** 2 + Math.cos(a[1] * r) * Math.cos(b[1] * r) * Math.sin(dLo / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(x)); };
+const driveMin = km => km / (km > 20 ? 45 : 28) * 60;
+function legMin(a, b){
+  if (a === b) return 0;
+  if (SUMMIT.has(a) && SUMMIT.has(b)) return 10;                                   // walk at the top
+  if (SUMMIT.has(a)) return 20 + legMin("banacable", b);                          // cable car down
+  if (SUMMIT.has(b) && a !== "banacable") return legMin(a, "banacable") + 20;     // cable car up
+  if (a === "banacable" && SUMMIT.has(b)) return 20;
+  const leg = ROADS && (ROADS[a + ">" + b] || ROADS[b + ">" + a]);
+  let km;
+  if (leg){ km = 0; leg.forEach(([kind, pts]) => { for (let i = 1; i < pts.length; i++) km += kmBetween(pts[i - 1], pts[i]); }); }
+  else km = kmBetween([LM[a][1], LM[a][0]], [LM[b][1], LM[b][0]]) * 1.35;
+  return Math.max(5, Math.ceil(driveMin(km) / 5) * 5);
+}
+/* a day: pickup at the hotel, drive, stay, ..., lunch around midday, drive back */
+function planDay(slug, time, stays){
+  const T = TOURS.find(x => x.slug === slug);
+  if (!T || T.kind !== "day" || !/^\d\d:\d\d$/.test(time || "")) return null;
+  const start = +time.slice(0, 2) * 60 + +time.slice(3), home = T.stops[0] === "hoianhotel" ? "hoianhotel" : "dnhotel";
+  const lunch = (stays.find(([k]) => k === "_lunch") || [0, 0])[1];
+  const rows = [{ kind:"pick", t0:start, t1:start }];
+  let now = start, at = home, lunched = !lunch;
+  const eat = () => { rows.push({ kind:"stop", k:"_lunch", t0:now, t1:now + lunch }); now += lunch; lunched = true; };
+  stays.filter(([k, m]) => k !== "_lunch" && m > 0).forEach(([k, m]) => {
+    const d = legMin(at, k); if (d){ rows.push({ kind:"drive", t0:now, t1:now + d }); now += d; }
+    rows.push({ kind:"stop", k, t0:now, t1:now + m }); now += m; at = k;
+    if (!lunched && now >= 690) eat();
+  });
+  if (!lunched) eat();
+  const d = legMin(at, home); if (d){ rows.push({ kind:"drive", t0:now, t1:now + d }); now += d; }
+  rows.push({ kind:"back", t0:now, t1:now });
+  return { rows, start, end: now };
+}
+
+const BK_MORE = {
+en: { "bk.stays.h":"Time at each stop", "bk.stays.p":"Choose how long you want at each place, or skip it. Your day plan updates as you choose.",
+  "bk.skip":"Skip this stop", "bk.noLunch":"No lunch stop", "bk.lunch":"Lunch", "bk.plan.h":"Your day plan", "bk.plan.pickup":"Pickup at your hotel",
+  "bk.plan.drive":"Drive about {m}", "bk.plan.back":"Back at your hotel", "bk.plan.total":"Total time: {t}",
+  "bk.plan.note":"Times are estimates for normal traffic. Sơn Trà Tourist confirms the final schedule, and any change to the price, before your trip.",
+  "bk.shared":"This is a shared tour: your pickup time and stop times are a request. The group schedule is confirmed by the operator.",
+  "bk.daily":"Daily pickup time", "bk.dur.h":"{h} h", "bk.dur.m":"{m} min",
+  "bk.flex":"Sample times. When you book, you choose your pickup time and how long to spend at each stop.", "bk.flexBtn":"Plan my day" },
+vi: { "bk.stays.h":"Thời gian tại mỗi điểm", "bk.stays.p":"Chọn thời gian bạn muốn ở mỗi điểm, hoặc bỏ qua. Lịch trình trong ngày cập nhật theo lựa chọn của bạn.",
+  "bk.skip":"Bỏ qua điểm này", "bk.noLunch":"Không dừng ăn trưa", "bk.lunch":"Ăn trưa", "bk.plan.h":"Lịch trình trong ngày của bạn", "bk.plan.pickup":"Đón tại khách sạn",
+  "bk.plan.drive":"Di chuyển khoảng {m}", "bk.plan.back":"Về đến khách sạn", "bk.plan.total":"Tổng thời gian: {t}",
+  "bk.plan.note":"Thời gian là ước tính khi giao thông bình thường. Sơn Trà Tourist xác nhận lịch trình cuối cùng và mọi thay đổi về giá trước chuyến đi.",
+  "bk.shared":"Đây là tour ghép: giờ đón và thời gian tại mỗi điểm là yêu cầu của bạn. Lịch trình của đoàn do công ty xác nhận.",
+  "bk.daily":"Giờ đón mỗi ngày", "bk.dur.h":"{h} giờ", "bk.dur.m":"{m} phút",
+  "bk.flex":"Giờ tham khảo. Khi đặt tour, bạn tự chọn giờ đón và thời gian ở mỗi điểm.", "bk.flexBtn":"Lên lịch trình của tôi" },
+zh: { "bk.stays.h":"每个景点停留时间", "bk.stays.p":"选择在每个地方停留多久，或跳过该景点。行程会随您的选择更新。",
+  "bk.skip":"跳过此景点", "bk.noLunch":"不安排午餐", "bk.lunch":"午餐", "bk.plan.h":"您的当日行程", "bk.plan.pickup":"酒店接您",
+  "bk.plan.drive":"车程约 {m}", "bk.plan.back":"返回酒店", "bk.plan.total":"总时长：{t}",
+  "bk.plan.note":"时间按正常交通估算。Sơn Trà Tourist 会在出发前确认最终行程及任何价格变动。",
+  "bk.shared":"这是拼团游：您的接送时间和停留时间为需求申请，团队行程由运营方确认。",
+  "bk.daily":"每日接送时间", "bk.dur.h":"{h}小时", "bk.dur.m":"{m}分钟",
+  "bk.flex":"以下为参考时间。预订时您可以自选接送时间和每个景点的停留时间。", "bk.flexBtn":"规划我的行程" },
+ru: { "bk.stays.h":"Время на каждой остановке", "bk.stays.p":"Выберите, сколько времени провести в каждом месте, или пропустите его. План дня обновляется сразу.",
+  "bk.skip":"Пропустить", "bk.noLunch":"Без обеда", "bk.lunch":"Обед", "bk.plan.h":"Ваш план дня", "bk.plan.pickup":"Встреча у отеля",
+  "bk.plan.drive":"В пути около {m}", "bk.plan.back":"Возвращение в отель", "bk.plan.total":"Всего: {t}",
+  "bk.plan.note":"Время указано примерно, при обычном движении. Sơn Trà Tourist подтвердит итоговое расписание и изменение цены, если оно будет, до поездки.",
+  "bk.shared":"Это групповой тур: время встречи и остановок — ваше пожелание. Расписание группы подтверждает оператор.",
+  "bk.daily":"Время встречи каждый день", "bk.dur.h":"{h} ч", "bk.dur.m":"{m} мин",
+  "bk.flex":"Примерное время. При бронировании вы сами выбираете время встречи и сколько пробыть на каждой остановке.", "bk.flexBtn":"Спланировать день" },
+ko: { "bk.stays.h":"장소별 머무는 시간", "bk.stays.p":"장소마다 머물 시간을 고르거나 건너뛰세요. 선택하는 대로 하루 일정이 바뀝니다.",
+  "bk.skip":"이 장소 건너뛰기", "bk.noLunch":"점심 없음", "bk.lunch":"점심", "bk.plan.h":"나의 하루 일정", "bk.plan.pickup":"호텔 픽업",
+  "bk.plan.drive":"이동 약 {m}", "bk.plan.back":"호텔 도착", "bk.plan.total":"총 소요 시간: {t}",
+  "bk.plan.note":"평소 교통 기준 예상 시간입니다. 최종 일정과 가격 변동은 출발 전에 Sơn Trà Tourist가 확정합니다.",
+  "bk.shared":"조인 투어입니다. 픽업 시간과 머무는 시간은 요청 사항이며, 단체 일정은 운영사가 확정합니다.",
+  "bk.daily":"매일 픽업 시간", "bk.dur.h":"{h}시간", "bk.dur.m":"{m}분",
+  "bk.flex":"참고 시간입니다. 예약할 때 픽업 시간과 장소별 머무는 시간을 직접 고를 수 있습니다.", "bk.flexBtn":"내 일정 짜기" }
+};
+for (const l in BK_MORE) Object.assign(window.BK_I18N[l], BK_MORE[l]);

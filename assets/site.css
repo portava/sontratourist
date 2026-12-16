@@ -755,3 +755,25 @@ footer p{font-weight:300}
 .bk-actions .btn-wa{background:#1a8047}.bk-actions .btn-wa:hover{background:#146a3a}
 @media (max-width:520px){header .call{display:none}.hdr-book{padding:9px 9px;font-size:.64rem;letter-spacing:.04em}}
 @media (max-width:520px){.nav{gap:6px}.brand{font-size:1.08rem}}
+/* time at each stop and the day plan */
+.bk-stays .note{margin:0 0 6px}
+.bk-stay-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px}
+@media (max-width:560px){.bk-stay-list{grid-template-columns:minmax(0,1fr)}}
+.bk-stay{display:grid;grid-template-columns:minmax(0,1fr) 150px;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+.bk-stay label{font-size:.92rem}
+.bk-stay select{min-height:40px;padding:8px 10px}
+.bk-plan:empty{display:none}
+.bk-plan{border:1px solid var(--line);border-left:2px solid var(--lantern);padding:18px 20px;background:var(--paper);border-radius:var(--r)}
+.bk-plan h2{font:500 1.4rem var(--display);margin:0 0 12px}
+.bk-tl{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.bk-tl li{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:5px 0;font-size:.95rem}
+.bk-tl time{font-weight:600;color:var(--gold-ink);font-variant-numeric:tabular-nums}
+.bk-tl li.drv{font-size:.82rem;color:var(--muted);padding:0}
+.bk-tl li.drv span:first-child{border-left:1px dashed var(--lantern);margin-left:20px;height:100%}
+.bk-tl li.tl-pick span,.bk-tl li.tl-back span{font-weight:500}
+@media (max-width:560px){.bk-tl li{grid-template-columns:96px 1fr;gap:8px;font-size:.9rem}.bk-tl li.drv span:first-child{margin-left:14px}}
+.bk-tl-total{margin:12px 0 4px;font-weight:600}
+.bk-plan .note{margin:0;font-size:.82rem}
+.bk-sum dd{white-space:pre-line}
+.ti-flex{margin:0 0 12px;padding:10px 14px;border-left:2px solid var(--lantern);background:color-mix(in srgb,var(--lantern) 8%,transparent);font-size:.92rem}
+.ti-flex a{color:var(--gold-ink);font-weight:600;white-space:nowrap}

@@ -72,6 +72,10 @@
         <div class="f wide"><label for="bk-d_tour">투어</label><select id="bk-d_tour" name="d_tour" required=""><option value="">선택하세요…</option><option value="da-nang-city-tour">다낭 시티 투어</option><option value="hoi-an-city-tour">호이안 투어</option><option value="hue-city-tour">후에 투어</option><option value="ba-na-hills-tour-ghep">바나힐 조인 투어</option><option value="nui-than-tai-tour">누이탄타이 온천 데이 투어</option></select></div>
         <div class="f wide bk-pk" hidden=""><span class="lbl" id="bk-pk-l">패키지</span><div class="bk-veh" role="radiogroup" aria-labelledby="bk-pk-l"><label><input type="radio" name="d_pk" value="premium" checked=""><b>프리미엄</b><span>970,000₫</span></label><label><input type="radio" name="d_pk" value="standard"><b>스탠다드 / 세이버</b><span>701,000₫ – 904,000₫</span></label></div></div>
         <div class="f "><label for="bk-d_date">날짜</label><input id="bk-d_date" name="d_date" type="date" required="" min="2026-12-16"></div>
+        <div class="f "><label for="bk-d_time">픽업 시간</label><input id="bk-d_time" name="d_time" type="time" required="" step="300" data-slug=""></div>
+        <p class="note wide bk-shared" hidden="">조인 투어입니다. 픽업 시간과 머무는 시간은 요청 사항이며, 단체 일정은 운영사가 확정합니다.</p>
+        <div class="f wide bk-stays" data-p="d" data-slug=""></div>
+        <div class="wide bk-plan" aria-live="polite"></div>
         <div class="f "><label for="bk-d_adults">성인</label><input id="bk-d_adults" name="d_adults" type="number" min="1" max="60" step="1" value="2" inputmode="numeric"></div>
         <div class="f "><label for="bk-d_children">아동 (아동 요금)</label><input id="bk-d_children" name="d_children" type="number" min="0" max="60" step="1" value="0" inputmode="numeric"></div>
         <div class="f "><label for="bk-d_infants">유아 (무료 또는 규정에 따름)</label><input id="bk-d_infants" name="d_infants" type="number" min="0" max="60" step="1" value="0" inputmode="numeric"></div>
@@ -81,6 +85,8 @@
       <fieldset class="bk-g" data-g="priv" hidden="" disabled=""><legend class="vh">다일 프라이빗 투어</legend><div class="bk-grid">
         <div class="f wide"><label for="bk-p_tour">투어</label><select id="bk-p_tour" name="p_tour" required=""><option value="">선택하세요…</option><option value="tour-rieng-2-ngay-1-dem">1박 2일</option><option value="tour-rieng-3-ngay-2-dem">2박 3일</option><option value="tour-rieng-4-ngay-3-dem-hue">3박 4일 후에 여행</option><option value="tour-rieng-4-ngay-3-dem-nui-than-tai">3박 4일 온천 여행</option></select></div>
         <div class="f "><label for="bk-p_date">시작일</label><input id="bk-p_date" name="p_date" type="date" required="" min="2026-12-16"></div>
+        <div class="f "><label for="bk-p_time">매일 픽업 시간</label><input id="bk-p_time" name="p_time" type="time" required="" step="300" value="08:00" data-slug=""></div>
+        <div class="f wide bk-stays" data-p="p" data-slug=""></div>
         <div class="f "><label for="bk-p_adults">성인</label><input id="bk-p_adults" name="p_adults" type="number" min="1" max="60" step="1" value="4" inputmode="numeric"></div>
         <div class="f "><label for="bk-p_children">아동 (아동 요금)</label><input id="bk-p_children" name="p_children" type="number" min="0" max="60" step="1" value="0" inputmode="numeric"></div>
         <div class="f "><label for="bk-p_infants">유아 (무료 또는 규정에 따름)</label><input id="bk-p_infants" name="p_infants" type="number" min="0" max="60" step="1" value="0" inputmode="numeric"></div>

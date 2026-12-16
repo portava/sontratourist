@@ -72,6 +72,10 @@
         <div class="f wide"><label for="bk-d_tour">Тур</label><select id="bk-d_tour" name="d_tour" required=""><option value="">Выберите…</option><option value="da-nang-city-tour">Обзорный тур по Данангу</option><option value="hoi-an-city-tour">Тур в Хойан</option><option value="hue-city-tour">Тур в Хюэ</option><option value="ba-na-hills-tour-ghep">Ба На Хиллз, групповой тур</option><option value="nui-than-tai-tour">Горячие источники Нуйтханьтай, однодневный тур</option></select></div>
         <div class="f wide bk-pk" hidden=""><span class="lbl" id="bk-pk-l">Пакет</span><div class="bk-veh" role="radiogroup" aria-labelledby="bk-pk-l"><label><input type="radio" name="d_pk" value="premium" checked=""><b>Премиум</b><span>970,000₫</span></label><label><input type="radio" name="d_pk" value="standard"><b>Стандарт / Эконом</b><span>701,000₫ – 904,000₫</span></label></div></div>
         <div class="f "><label for="bk-d_date">Дата</label><input id="bk-d_date" name="d_date" type="date" required="" min="2026-12-16"></div>
+        <div class="f "><label for="bk-d_time">Время подачи</label><input id="bk-d_time" name="d_time" type="time" required="" step="300" data-slug=""></div>
+        <p class="note wide bk-shared" hidden="">Это групповой тур: время встречи и остановок — ваше пожелание. Расписание группы подтверждает оператор.</p>
+        <div class="f wide bk-stays" data-p="d" data-slug=""></div>
+        <div class="wide bk-plan" aria-live="polite"></div>
         <div class="f "><label for="bk-d_adults">Взрослые</label><input id="bk-d_adults" name="d_adults" type="number" min="1" max="60" step="1" value="2" inputmode="numeric"></div>
         <div class="f "><label for="bk-d_children">Дети (детский тариф)</label><input id="bk-d_children" name="d_children" type="number" min="0" max="60" step="1" value="0" inputmode="numeric"></div>
         <div class="f "><label for="bk-d_infants">Маленькие дети (бесплатно или по правилам)</label><input id="bk-d_infants" name="d_infants" type="number" min="0" max="60" step="1" value="0" inputmode="numeric"></div>
@@ -81,6 +85,8 @@
       <fieldset class="bk-g" data-g="priv" hidden="" disabled=""><legend class="vh">Многодневный тур</legend><div class="bk-grid">
         <div class="f wide"><label for="bk-p_tour">Тур</label><select id="bk-p_tour" name="p_tour" required=""><option value="">Выберите…</option><option value="tour-rieng-2-ngay-1-dem">2 дня, 1 ночь</option><option value="tour-rieng-3-ngay-2-dem">3 дня, 2 ночи</option><option value="tour-rieng-4-ngay-3-dem-hue">4 дня, 3 ночи с Хюэ</option><option value="tour-rieng-4-ngay-3-dem-nui-than-tai">4 дня, 3 ночи с горячими источниками</option></select></div>
         <div class="f "><label for="bk-p_date">Дата начала</label><input id="bk-p_date" name="p_date" type="date" required="" min="2026-12-16"></div>
+        <div class="f "><label for="bk-p_time">Время встречи каждый день</label><input id="bk-p_time" name="p_time" type="time" required="" step="300" value="08:00" data-slug=""></div>
+        <div class="f wide bk-stays" data-p="p" data-slug=""></div>
         <div class="f "><label for="bk-p_adults">Взрослые</label><input id="bk-p_adults" name="p_adults" type="number" min="1" max="60" step="1" value="4" inputmode="numeric"></div>
         <div class="f "><label for="bk-p_children">Дети (детский тариф)</label><input id="bk-p_children" name="p_children" type="number" min="0" max="60" step="1" value="0" inputmode="numeric"></div>
         <div class="f "><label for="bk-p_infants">Маленькие дети (бесплатно или по правилам)</label><input id="bk-p_infants" name="p_infants" type="number" min="0" max="60" step="1" value="0" inputmode="numeric"></div>
