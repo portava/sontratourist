@@ -1129,9 +1129,11 @@ new MutationObserver(muts => muts.forEach(m => m.addedNodes.forEach(n => n.nodeT
 ;
 
 const I18N = window.I18N;
+/* booking.js adds its own words (booking page, price list, new tours and routes) */
+if (window.BK_I18N) for (const l in window.BK_I18N) Object.assign(I18N[l] = I18N[l] || {}, window.BK_I18N[l]);
 /* Static-site mode: each page has its own address (set by the build). Without it, the file runs as a single page with #/ links. */
 const SITE = window.SITE || null;
-const SEG = { "memories":"memories", "tours":"tours", "routes":"transfers", "guides":"guides", "contact":"contact", "privacy":"privacy-policy" };
+const SEG = { "memories":"memories", "tours":"tours", "routes":"transfers", "guides":"guides", "contact":"contact", "privacy":"privacy-policy", "book":"book", "rates":"car-service" };
 function pagePath(page){
   if (!page) return "";
   const [a, b] = page.split("/");
@@ -1297,8 +1299,10 @@ const TOURS = [
   {slug:"hoi-an-city-tour", kind:"day", k:"tour2", img:OP("tour-hoian.webp"), price:"1,190,000₫", stops:["thanhha","baymau","hoian"]},
   {slug:"hue-city-tour", kind:"day", k:"tour3", img:OP("tour-hue.webp"), price:"1,490,000₫", stops:["dncity","haivan","lapan","imperial","thienmu","khaidinh"]},
   {slug:"ba-na-hills-tour-ghep", kind:"day", k:"tour4", img:OP("tour-bana.webp"), price:"1,690,000₫", stops:["banacable","golden","gardens","french"]},
+  {slug:"nui-than-tai-tour", kind:"day", k:"tour5", img:UNS("1696993545245-2d1ed1c6a727"), price:"701,000₫", stops:["dnhotel","thantai"]},
   {slug:"tour-rieng-2-ngay-1-dem", kind:"private", k:"p1", img:UNS("1701397955118-79059690ef50"), price:"2,290,000₫", stops:["linhung","marble","hoian","dncity"]},
   {slug:"tour-rieng-3-ngay-2-dem", kind:"private", k:"p2", img:UNS("1786617748816-04b381f37f2f"), price:"4,290,000₫", stops:["dncity","hoian","bana"]},
+  {slug:"tour-rieng-4-ngay-3-dem-hue", kind:"private", k:"p4", img:UNS("1573102701286-62f7453b0e99"), price:"5,890,000₫", stops:["dad","haivan","lapan","imperial","thienmu","khaidinh","bana","linhung","marble","hanmarket"]},
   {slug:"tour-rieng-4-ngay-3-dem-nui-than-tai", kind:"private", k:"p3", img:UNS("1781963577464-aae78aa7be67"), price:"5,490,000₫", stops:["dad","thantai","bana","dncity"]},
   {slug:"honeymoon-our-love-story", kind:"private", k:"love", title:"Our Love Story", desc:"love.p", img:UNS("1563354860-799d15199ac3"), price:null, stops:["mykhe","hoian"]}
 ];
@@ -1308,7 +1312,11 @@ const ROUTES = [
   {slug:"hoi-an-to-da-nang-airport-private-car", k:"r3", img:UNS("1652731011413-93d4c5aa5c7c"), stops:["hoianhotel","dad"]},
   {slug:"da-nang-airport-pickup-7-seater", k:"r4", img:OWNP("carens_1"), stops:["dad","dnhotel"]},
   {slug:"da-nang-airport-pickup-16-seater", k:"r5", img:OWNP("transitb_1"), stops:["dad","dnhotel"]},
-  {slug:"da-nang-hotel-to-ba-na-hills-private-car", k:"r6", img:UNS("1559592413-7cec4d0cae2b"), stops:["dnhotel","bana"]}
+  {slug:"da-nang-hotel-to-ba-na-hills-private-car", k:"r6", img:UNS("1559592413-7cec4d0cae2b"), stops:["dnhotel","bana"]},
+  {slug:"hoi-an-hotel-to-ba-na-hills-private-car", k:"r7", img:UNS("1696993545232-2b2717676c40"), stops:["hoianhotel","bana"]},
+  {slug:"da-nang-hotel-to-hoi-an-private-car", k:"r8", img:UNS("1787731218441-1ed95e59b54d"), stops:["dnhotel","hoianhotel"]},
+  {slug:"da-nang-hotel-to-hue-private-car", k:"r9", img:UNS("1572551887368-450aa6d8346e"), stops:["dnhotel","haivan","imperial"]},
+  {slug:"da-nang-private-car-city-tour", k:"r10", img:UNS("1781963577464-aae78aa7be67"), stops:["dnhotel","linhung","marble"]}
 ];
 
 const tl = k => t(k, current);
@@ -1754,7 +1762,8 @@ function pageTour(slug){
     <h1>${tTitle(T)}</h1><p class="lede">${tDesc(T)}</p></div></div>
   <div class="wrap d-body">
     <div class="d-main"><h2>${tl("ui.itin")}</h2>${mapShell(tl("ui.itin"))}${stopList(T.stops)}<p class="note">${tl("ui.itinNote")}</p>${tourInfo(T)}</div>
-    <aside class="d-card"><p class="d-price">${tPrice(T)}</p>
+    <aside class="d-card">${window.tourPriceBox ? tourPriceBox(T) : `<p class="d-price">${tPrice(T)}</p>`}
+      ${window.tourBookHref ? `<a class="btn btn-gold" href="${tourBookHref(T)}">${tl("bk.online")}</a>` : ""}
       <a class="btn btn-wa" target="_blank" rel="noopener" href="${waLink("Hello Son Tra Tourist, I'd like to book: " + (T.title || t(T.k+".t","en")))}"><img src="${ICON.whatsapp}" alt="" width="20" height="20">${tl("ui.book")}</a>
       <a class="btn btn-ghost" href="tel:+84931056777"><img src="${ICON.phone}" alt="" width="20" height="20">${PHONE}</a>
       <p class="note">${tl("t.note")}</p></aside>
@@ -1772,7 +1781,8 @@ function pageRoute(slug){
     <p class="kind">${tl("path.tr.t")}</p><h1>${tl(R.k+".t")}</h1><p class="lede">${tl(R.k+".d")}</p></div></div>
   <div class="wrap d-body">
     <div class="d-main"><h2>${tl("ui.yourRoute")}</h2>${mapShell(tl(R.k+".t"))}${stopList(R.stops)}<p class="note">${tl("ui.vehicles")}</p></div>
-    <aside class="d-card"><p class="d-price">${tl("ui.quoteFare")}</p>
+    <aside class="d-card">${window.routePriceBox ? routePriceBox(R) : `<p class="d-price">${tl("ui.quoteFare")}</p>`}
+      ${window.routeBookHref ? `<a class="btn btn-gold" href="${routeBookHref(R)}">${tl("bk.online")}</a>` : ""}
       <a class="btn btn-wa" target="_blank" rel="noopener" href="${waLink("Hello Son Tra Tourist, I'd like a private car.\nRoute: " + t(R.k+".t","en"))}"><img src="${ICON.whatsapp}" alt="" width="20" height="20">${tl("ui.bookRoute")}</a>
       <a class="btn btn-ghost" href="tel:+84931056777"><img src="${ICON.phone}" alt="" width="20" height="20">${PHONE}</a>
       <p class="note">${tl("t.note")}</p></aside>
@@ -1792,7 +1802,7 @@ function pageTours(){
 }
 
 function pageRoutes(){
-  view.innerHTML = `<div class="list-hero" style="--img:url(\'https://sontratourist.com/assets/hero.webp\')"><div class="wrap">${backLink()}<h1>${tl("ui.allRoutes")}</h1><p>${tl("ui.vehicles")}</p></div></div>
+  view.innerHTML = `<div class="list-hero" style="--img:url(\'https://sontratourist.com/assets/hero.webp\')"><div class="wrap">${backLink()}<h1>${tl("ui.allRoutes")}</h1><p>${tl("ui.vehicles")}</p>${window.pageRates ? `<p class="hero-links"><a class="btn btn-gold" href="${link("rates")}">${tl("rt.link")}</a> <a class="btn btn-ghost on-dark" href="${link("book")}?type=car">${tl("bk.online")}</a></p>` : ""}</div></div>
   <section class="view-sec"><div class="wrap"><ul class="routes">${ROUTES.map(routeRow).join("")}</ul></div></section>`;
 }
 
@@ -1836,6 +1846,7 @@ const TOUR_INFO = {
                         schedule:[{time:"08:00", text:"Pickup in Da Nang"}, {time:"09:00", text:"Thanh Ha Pottery Village"}] }, */
 };
 function tourInfo(T){
+  const D = window.tourDetails && tourDetails(T); if (D) return D;
   const I = TOUR_INFO[T.slug] || {};
   const row = (label, val, need) => `<div class="ti-row"><dt>${tl(label)}</dt><dd>${val || ph(need)}</dd></div>`;
   const list = (arr, need) => arr && arr.length ? `<ul>${arr.map(x=>`<li>${x}</li>`).join("")}</ul>` : ph(need);
@@ -1868,6 +1879,8 @@ function route(){
   else if (page === "routes"){ pageRoutes(); setMeta(tl("ui.allRoutes"), descJoin(tl("seo.routes"), tl("ui.vehicles"))); }
   else if (page === "guides"){ pageGuides(); setMeta(tl("guides.t"), descJoin(tl("g.intro"), tl("seo.guides"))); }
   else if (page === "contact"){ pageContact(); setMeta(tl("nav.contact"), descJoin(tl("chat.p"), tl("seo.contact"))); }
+  else if (page === "book" && window.pageBook){ pageBook(); setMeta(tl("bk.title"), tl("bk.lede")); }
+  else if (page === "rates" && window.pageRates){ pageRates(); setMeta(tl("rt.title"), descJoin(tl("rt.lede"), tl("rt.note"))); }
   else if (page === "privacy"){ pagePrivacy(); setMeta(tl("f.privacy"), tl("seo.privacy")); }
   else if (page === "memories" && window.pageMemories){ pageMemories(); setMeta(tl("mem.title"), descJoin(tl("mem.p"), tl("seo.mem"))); }
   else shown = false;
