@@ -1,0 +1,4 @@
+{
+  "_readme": "Trip status shown by the website assistant. Add one entry per booking, keyed by its reference (ST-YYMMDD-XXXX). This file is PUBLIC: never put guest names, phone numbers or emails here. Fields: status (pending, confirmed, driver, ontheway, pickedup, done, cancelled), pickup (text, e.g. 2026-12-24 08:00 at the hotel lobby), driver (first name), phone, vehicle, note.",
+  "ST-000000-DEMO": { "status": "confirmed", "pickup": "Example: 2026-12-24 08:00, hotel lobby", "driver": "Son", "phone": "+84 931 056 777", "vehicle": "7 seats, plate 43A-000.00", "note": "Example entry. Delete this line." }
+}

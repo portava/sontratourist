@@ -668,6 +668,13 @@ function pageBook(){
         status = "sent";
       } catch(err){ status = "failed"; }
     }
+    // keep a copy on this device so the assistant can find the trip later
+    try {
+      const k = ({car:"c", day:"d", priv:"p", custom:"x"})[type()] || "c";
+      const list = store.get("stTrips") || [];
+      list.unshift({ ref, type: type(), date: val(k === "x" ? "x_start" : k + "_date"), time: val(k + "_time"), name: val("name"), lang: val("lang") || current, wa: val("wa"), created: Date.now(), text: buildText(ref, "en", false) });
+      store.set("stTrips", list.slice(0, 10));
+    } catch(err){}
     showDone(form, ref, status);
   });
 
