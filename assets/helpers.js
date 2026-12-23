@@ -123,5 +123,68 @@
     }
   });
 
+
+  /* ---------- 3. price tags on every trip, route and vehicle card ---------- */
+  const PT = {
+    en:{ from:"From", quote:"By quote", pp:"per person", pv:"per vehicle", seats:"seats", air:"Airport transfer from" },
+    vi:{ from:"Từ", quote:"Theo báo giá", pp:"mỗi người", pv:"mỗi xe", seats:"chỗ", air:"Xe đón sân bay từ" },
+    zh:{ from:"起价", quote:"需报价", pp:"每人", pv:"每车", seats:"座", air:"机场接送起价" },
+    ru:{ from:"От", quote:"По запросу", pp:"за человека", pv:"за машину", seats:"мест", air:"Трансфер из аэропорта от" },
+    ko:{ from:"부터", quote:"견적", pp:"1인", pv:"차량당", seats:"인승", air:"공항 픽업" }
+  };
+  const SEATN = [4, 7, 16];
+  const money = n => vn(n);
+  const word = (x, n, tail) => (lang() === "ko" ? `${n} ${x.from}` : lang() === "zh" ? `${n} ${x.from}` : `${x.from} ${n}`) + (tail ? " · " + tail : "");
+  function tourFrom(kind){
+    const vals = [];
+    (typeof TOURS === "undefined" ? [] : TOURS).filter(T => T.kind === kind).forEach(T => {
+      const P = TOUR_PRICE[T.slug]; if (!P) return;
+      if (P.pk) vals.push(P.pk.standard.a[0]); else if (typeof P.a === "number") vals.push(P.a);
+    });
+    return vals.length ? Math.min(...vals) : 0;
+  }
+  function routeTag(R){
+    const x = PT[lang()] || PT.en, m = ROUTE_RATE[R.k];
+    if (!m) return x.quote;
+    const rate = RATES.find(r => r.id === m[0]); if (!rate) return x.quote;
+    const si = m[1] ? SEATN.indexOf(m[1]) : 0;
+    const price = money(rate.p[si]);
+    return lang() === "ko" || lang() === "zh" ? `${price} ${x.from} · ${SEATN[si]}${x.seats}` : `${x.from} ${price} · ${SEATN[si]} ${x.seats}`;
+  }
+  function put(host, text, where){
+    if (!host) return;
+    let el = host.querySelector(":scope > .ptag, :scope > b > .ptag");
+    if (!el){
+      el = document.createElement(host.matches(".routes a") ? "small" : "em"); el.className = "ptag";
+      if (where === "title") host.querySelector("b").append(el);
+      else if (where && where.before) host.insertBefore(el, where.before);
+      else host.append(el);
+    }
+    if (el.textContent !== text) el.textContent = text;
+  }
+  function decorate(){
+    if (typeof RATES === "undefined" || typeof ROUTES === "undefined" || typeof TOUR_PRICE === "undefined") return;
+    const x = PT[lang()] || PT.en;
+    document.querySelectorAll(".routes a").forEach(a => {
+      const R = ROUTES.find(r => a.getAttribute("href").includes(r.slug)); if (R) put(a, routeTag(R), "title");
+    });
+    document.querySelectorAll(".fl-card").forEach(c => {
+      const si = +c.dataset.f, body = c.querySelector(".fl-body"), rate = RATES.find(r => r.id === "airport");
+      if (!body || isNaN(si) || !rate) return;
+      put(body, lang() === "ko" || lang() === "zh" ? `${x.air} ${money(rate.p[si])}` : `${x.air} ${money(rate.p[si])}`, { before: body.querySelector(".fl-req") });
+    });
+    const paths = document.querySelectorAll(".path");
+    if (paths.length === 3){
+      put(paths[0], word(x, money(Math.min(...RATES.map(r => r.p[0]))), x.pv));
+      put(paths[1], word(x, money(tourFrom("day")), x.pp));
+      put(paths[2], word(x, money(tourFrom("private")), x.pp));
+    }
+    document.querySelectorAll(".love").forEach(l => { const b = l.querySelector(".btn, a, button"); put(l, x.quote); });
+  }
+  let dq = 0; const sched = () => { if (!dq) dq = requestAnimationFrame(() => { dq = 0; decorate(); }); };
+  new MutationObserver(sched).observe(document.documentElement, { childList: true, subtree: true });
+  const lp = document.getElementById("lang"); if (lp) lp.addEventListener("change", () => setTimeout(sched, 120));
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", decorate); else decorate();
+
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", homeFare); else homeFare();
 })();
