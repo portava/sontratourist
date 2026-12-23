@@ -827,3 +827,5 @@ footer p{font-weight:300}
 .path .ptag{align-self:flex-start;margin-top:8px;opacity:1;background:var(--lantern);color:var(--sea)}
 .fl-body .ptag{align-self:flex-start;margin:4px 0 8px}
 .love .ptag{margin:8px 0 0}
+.ex-list .px{display:block;margin-top:2px;font-size:.78rem;font-weight:700;color:var(--gold-ink)}
+.pop .tt .pp{font-style:normal;font-weight:700;color:var(--gold-ink);margin-left:4px;white-space:nowrap}

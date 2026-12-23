@@ -1923,15 +1923,20 @@ route();
   let current = null, area = "all", map = null, markers = {};
 
   const toursFor = k => { const keys = BANA.includes(k) ? BANA.concat("bana") : [k]; return TOURS.filter(T => T.stops.some(s => keys.includes(s))); };
+  const EXW = {en:["from","per person","Tours from"],vi:["từ","mỗi người","Tour từ"],zh:["起","每人","行程"],ru:["от","за человека","Туры от"],ko:["부터","1인","투어"]};
+  const fromOf = T => { const P = TOUR_PRICE[T.slug]; if (!P) return 0; return P.pk ? P.pk.standard.a[0] : (typeof P.a === "number" ? P.a : 0); };
+  const LNG = () => (document.documentElement.lang || "en").slice(0,2);
+  const fromTxt = n => { const w = EXW[LNG()] || EXW.en; return (LNG() === "zh" || LNG() === "ko") ? `${vnd(n)} ${w[0]}` : `${w[0]} ${vnd(n)}`; };
+  const minFrom = list => { const v = list.map(fromOf).filter(Boolean); return v.length ? Math.min(...v) : 0; };
   const popupHTML = k => {
     const list = toursFor(k);
     return `<div class="pop"><img alt="${lmName(k)}" data-lm="${k}"><div class="pb"><h3>${lmName(k)}</h3><p>${tl("lmd."+k)}</p>
-      <p class="pl">${tl("ex.tours")}</p><div class="tt">${list.length ? list.map(T=>`<a href="${link("tour/"+T.slug)}">${tTitle(T)}</a>`).join("") : `<a href="${link("contact")}">${tl("ex.custom")}</a>`}</div>${window.memStrip ? memStrip(k) : ""}</div></div>`;
+      <p class="pl">${tl("ex.tours")}</p><div class="tt">${list.length ? list.map(T=>`<a href="${link("tour/"+T.slug)}">${tTitle(T)}${fromOf(T) ? ` <em class="pp">${fromTxt(fromOf(T))}</em>` : ""}</a>`).join("") : `<a href="${link("contact")}">${tl("ex.custom")}</a>`}</div>${window.memStrip ? memStrip(k) : ""}</div></div>`;
   };
   function renderUI(){
     filt.innerHTML = [`<button type="button" data-a="all" aria-pressed="${area==="all"}">${tl("ex.all")}</button>`]
       .concat(AREAS.map(a => `<button type="button" data-a="${a.k}" aria-pressed="${area===a.k}">${tl(a.label)}</button>`)).join("");
-    listEl.innerHTML = ALL.map((k,i) => `<li data-k="${k}" class="${k===current?"on":""}"><button type="button"><span class="n">${i+1}</span><span>${lmName(k)}<span class="area">${tl(areaOf(k).label)}</span></span></button></li>`).join("");
+    listEl.innerHTML = ALL.map((k,i) => `<li data-k="${k}" class="${k===current?"on":""}"><button type="button"><span class="n">${i+1}</span><span>${lmName(k)}<span class="area">${tl(areaOf(k).label)}</span>${minFrom(toursFor(k)) ? `<span class="px">${(EXW[LNG()]||EXW.en)[2]} ${fromTxt(minFrom(toursFor(k))).replace(/^(from|từ|от) /i,"")}</span>` : ""}</span></button></li>`).join("");
     filt.querySelectorAll("button").forEach(b => b.onclick = () => showArea(b.dataset.a));
     listEl.querySelectorAll("li").forEach(li => li.querySelector("button").onclick = () => focus(li.dataset.k));
     if (map){ Object.entries(markers).forEach(([k,m]) => m.setTooltipContent(lmName(k))); if (current && markers[current].isPopupOpen()) markers[current].setPopupContent(popupHTML(current)); }
