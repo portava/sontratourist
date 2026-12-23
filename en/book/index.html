@@ -61,7 +61,7 @@
         <div class="f wide"><label for="bk-c_rate">Route</label><select id="bk-c_rate" name="c_rate" required=""><option value="">Choose…</option><optgroup label="1. Airport, railway station and hotel transfers"><option value="airport">Da Nang airport/station ↔ Da Nang hotel</option><option value="hoian1">Da Nang → Hoi An (one way)</option><option value="hoian2">Da Nang ↔ Hoi An (round trip)</option><option value="hoiana">Da Nang → Hoiana Resort</option><option value="vinpearl">Da Nang → Vinpearl Nam Hoi An</option></optgroup><optgroup label="2. Sightseeing and tour vehicles"><option value="bana1">Da Nang → Ba Na Hills (one way)</option><option value="bana2">Da Nang ↔ Ba Na Hills (round trip)</option><option value="thantai">Da Nang ↔ Nui Than Tai (round trip)</option><option value="mikazuki">Da Nang → Mikazuki (one way)</option><option value="hue">Da Nang → Hue city tour</option><option value="myson">Da Nang ↔ My Son (round trip)</option><option value="rental">Private car rental (100 km / 10 hours)</option></optgroup><option value="other">Other route (quote)</option></select></div>
         <div class="f wide bk-other" hidden=""><label for="bk-c_other">Describe the route</label><input id="bk-c_other" name="c_other" type="text" maxlength="200"></div>
         <div class="f wide"><span class="lbl" id="bk-veh-l">Vehicle</span><div class="bk-veh" role="radiogroup" aria-labelledby="bk-veh-l"><label><input type="radio" name="c_seats" value="4" checked=""><b>4 seats</b><span class="vp" data-s="4"></span></label><label><input type="radio" name="c_seats" value="7"><b>7 seats</b><span class="vp" data-s="7"></span></label><label><input type="radio" name="c_seats" value="16"><b>16 seats</b><span class="vp" data-s="16"></span></label></div></div>
-        <div class="f "><label for="bk-c_date">Date</label><input id="bk-c_date" name="c_date" type="date" required="" min="2026-12-16"></div>
+        <div class="f "><label for="bk-c_date">Date</label><input id="bk-c_date" name="c_date" type="date" required="" min="2026-12-23"></div>
         <div class="f "><label for="bk-c_time">Pickup time</label><input id="bk-c_time" name="c_time" type="time" required=""></div>
         <div class="f wide"><label for="bk-c_pickup">Pickup address or hotel</label><input id="bk-c_pickup" name="c_pickup" type="text" required="" maxlength="200" autocomplete="off"></div>
         <div class="f wide"><label for="bk-c_dropoff">Drop-off address or hotel</label><input id="bk-c_dropoff" name="c_dropoff" type="text" required="" maxlength="200" autocomplete="off"></div>
@@ -72,7 +72,7 @@
       <fieldset class="bk-g" data-g="day" hidden="" disabled=""><legend class="vh">Day tour</legend><div class="bk-grid">
         <div class="f wide"><label for="bk-d_tour">Tour</label><select id="bk-d_tour" name="d_tour" required=""><option value="">Choose…</option><option value="da-nang-city-tour">Da Nang City Tour</option><option value="hoi-an-city-tour">Hoi An City Tour</option><option value="hue-city-tour">Hue City Tour</option><option value="ba-na-hills-tour-ghep">Ba Na Hills, shared tour</option><option value="nui-than-tai-tour">Nui Than Tai Hot Springs Day Tour</option></select></div>
         <div class="f wide bk-pk" hidden=""><span class="lbl" id="bk-pk-l">Package</span><div class="bk-veh" role="radiogroup" aria-labelledby="bk-pk-l"><label><input type="radio" name="d_pk" value="premium" checked=""><b>Premium</b><span>970,000₫</span></label><label><input type="radio" name="d_pk" value="standard"><b>Standard / Saver</b><span>701,000₫ – 904,000₫</span></label></div></div>
-        <div class="f "><label for="bk-d_date">Date</label><input id="bk-d_date" name="d_date" type="date" required="" min="2026-12-16"></div>
+        <div class="f "><label for="bk-d_date">Date</label><input id="bk-d_date" name="d_date" type="date" required="" min="2026-12-23"></div>
         <div class="f "><label for="bk-d_time">Pickup time</label><input id="bk-d_time" name="d_time" type="time" required="" step="300" data-slug=""></div>
         <p class="note wide bk-shared" hidden="">This is a shared tour: your pickup time and stop times are a request. The group schedule is confirmed by the operator.</p>
         <div class="f wide bk-stays" data-p="d" data-slug=""></div>
@@ -85,7 +85,7 @@
       </div></fieldset>
       <fieldset class="bk-g" data-g="priv" hidden="" disabled=""><legend class="vh">Multi-day tour</legend><div class="bk-grid">
         <div class="f wide"><label for="bk-p_tour">Tour</label><select id="bk-p_tour" name="p_tour" required=""><option value="">Choose…</option><option value="tour-rieng-2-ngay-1-dem">2 days, 1 night</option><option value="tour-rieng-3-ngay-2-dem">3 days, 2 nights</option><option value="tour-rieng-4-ngay-3-dem-hue">4 days, 3 nights with Hue</option><option value="tour-rieng-4-ngay-3-dem-nui-than-tai">4 days, 3 nights with hot springs</option></select></div>
-        <div class="f "><label for="bk-p_date">Start date</label><input id="bk-p_date" name="p_date" type="date" required="" min="2026-12-16"></div>
+        <div class="f "><label for="bk-p_date">Start date</label><input id="bk-p_date" name="p_date" type="date" required="" min="2026-12-23"></div>
         <div class="f "><label for="bk-p_time">Daily pickup time</label><input id="bk-p_time" name="p_time" type="time" required="" step="300" value="08:00" data-slug=""></div>
         <div class="f wide bk-stays" data-p="p" data-slug=""></div>
         <div class="f "><label for="bk-p_adults">Adults</label><input id="bk-p_adults" name="p_adults" type="number" min="1" max="60" step="1" value="4" inputmode="numeric"></div>
@@ -97,8 +97,8 @@
       </div></fieldset>
       <fieldset class="bk-g" data-g="custom" hidden="" disabled=""><legend class="vh">Custom trip</legend><div class="bk-grid">
         <div class="f wide"><label for="bk-x_kind">Type of trip</label><select id="bk-x_kind" name="x_kind"><option value="honey">Honeymoon (Our Love Story)</option><option value="multi">Multi-day private trip</option><option value="day">Private day out</option><option value="other">Something else</option></select></div>
-        <div class="f "><label for="bk-x_start">Start date</label><input id="bk-x_start" name="x_start" type="date" required="" min="2026-12-16"></div>
-        <div class="f "><label for="bk-x_end">End date</label><input id="bk-x_end" name="x_end" type="date" min="2026-12-16"></div>
+        <div class="f "><label for="bk-x_start">Start date</label><input id="bk-x_start" name="x_start" type="date" required="" min="2026-12-23"></div>
+        <div class="f "><label for="bk-x_end">End date</label><input id="bk-x_end" name="x_end" type="date" min="2026-12-23"></div>
         <div class="f "><label for="bk-x_adults">Adults</label><input id="bk-x_adults" name="x_adults" type="number" min="1" max="60" step="1" value="2" inputmode="numeric"></div>
         <div class="f "><label for="bk-x_children">Children (child rate)</label><input id="bk-x_children" name="x_children" type="number" min="0" max="60" step="1" value="0" inputmode="numeric"></div>
         <fieldset class="f wide bk-places"><legend class="lbl">Places you would like to see</legend><div><label><input type="checkbox" name="x_places" value="linhung"><span>Linh Ung Pagoda, Son Tra</span></label><label><input type="checkbox" name="x_places" value="marble"><span>Marble Mountains</span></label><label><input type="checkbox" name="x_places" value="hanmarket"><span>Han Market</span></label><label><input type="checkbox" name="x_places" value="dncity"><span>Da Nang city highlights</span></label><label><input type="checkbox" name="x_places" value="mykhe"><span>My Khe Beach</span></label><label><input type="checkbox" name="x_places" value="hoian"><span>Hoi An Ancient Town</span></label><label><input type="checkbox" name="x_places" value="thanhha"><span>Thanh Ha Pottery Village</span></label><label><input type="checkbox" name="x_places" value="baymau"><span>Bay Mau coconut forest</span></label><label><input type="checkbox" name="x_places" value="bana"><span>Ba Na Hills</span></label><label><input type="checkbox" name="x_places" value="thantai"><span>Nui Than Tai Hot Springs</span></label><label><input type="checkbox" name="x_places" value="haivan"><span>Hai Van area</span></label><label><input type="checkbox" name="x_places" value="imperial"><span>Hue Imperial City</span></label><label><input type="checkbox" name="x_places" value="thienmu"><span>Thien Mu Pagoda</span></label><label><input type="checkbox" name="x_places" value="khaidinh"><span>Khai Dinh Tomb</span></label></div></fieldset>
@@ -113,7 +113,7 @@
       <div class="f "><label for="bk-lang">Preferred language</label><select id="bk-lang" name="lang"><option value="en" selected="">English</option><option value="vi">Tiếng Việt</option><option value="zh">中文</option><option value="ru">Русский</option><option value="ko">한국어</option></select></div>
       <div class="f wide"><label for="bk-notes">Anything else we should know?</label><textarea id="bk-notes" name="notes" rows="3" maxlength="1000"></textarea></div>
       <div class="f wide bk-hp" aria-hidden="true"><label for="bk-company">Company</label><input id="bk-company" name="company" type="text" tabindex="-1" autocomplete="off"></div>
-      <label class="bk-consent wide"><input type="checkbox" name="consent" required=""> <span>I agree that Sơn Trà Tourist may contact me about this booking. <a href="/sontratourist/en/privacy-policy/">Privacy policy</a></span></label>
+      <div class="bk-consent wide"><input type="checkbox" id="bk-consent" name="consent" required=""><div><label for="bk-consent">I agree that Sơn Trà Tourist may contact me about this booking.</label> <a href="/sontratourist/en/privacy-policy/" target="_blank" rel="noopener">Privacy policy</a></div></div>
     </div></fieldset>
     <div class="bk-send"><p class="bk-total-inline" aria-hidden="true"></p><button class="btn btn-gold" type="submit">Send booking request</button><p class="note">Prices come from Sơn Trà Tourist's 2026 price list and are confirmed by the operator before your trip. Nothing is paid online.</p></div>
   </form>
@@ -173,4 +173,5 @@
 <script src="/sontratourist/assets/site.js"></script>
 <script src="/sontratourist/assets/fx.js"></script>
 <script src="/sontratourist/assets/assistant.js" defer></script>
+<script src="/sontratourist/assets/helpers.js" defer></script>
 </body></html>

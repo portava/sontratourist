@@ -61,7 +61,7 @@
         <div class="f wide"><label for="bk-c_rate">Маршрут</label><select id="bk-c_rate" name="c_rate" required=""><option value="">Выберите…</option><optgroup label="1. Трансферы: аэропорт, вокзал, отель"><option value="airport">Аэропорт/вокзал Дананга ↔ отель в Дананге</option><option value="hoian1">Дананг → Хойан (в одну сторону)</option><option value="hoian2">Дананг ↔ Хойан (туда и обратно)</option><option value="hoiana">Дананг → Hoiana Resort</option><option value="vinpearl">Дананг → Vinpearl Нам Хойан</option></optgroup><optgroup label="2. Экскурсионные поездки"><option value="bana1">Дананг → Ба На Хиллз (в одну сторону)</option><option value="bana2">Дананг ↔ Ба На Хиллз (туда и обратно)</option><option value="thantai">Дананг ↔ Нуйтханьтай (туда и обратно)</option><option value="mikazuki">Дананг → Mikazuki (в одну сторону)</option><option value="hue">Дананг → экскурсия в Хюэ</option><option value="myson">Дананг ↔ Мишон (туда и обратно)</option><option value="rental">Аренда машины (100 км / 10 часов)</option></optgroup><option value="other">Другой маршрут (по запросу)</option></select></div>
         <div class="f wide bk-other" hidden=""><label for="bk-c_other">Опишите маршрут</label><input id="bk-c_other" name="c_other" type="text" maxlength="200"></div>
         <div class="f wide"><span class="lbl" id="bk-veh-l">Автомобиль</span><div class="bk-veh" role="radiogroup" aria-labelledby="bk-veh-l"><label><input type="radio" name="c_seats" value="4" checked=""><b>4 мест</b><span class="vp" data-s="4"></span></label><label><input type="radio" name="c_seats" value="7"><b>7 мест</b><span class="vp" data-s="7"></span></label><label><input type="radio" name="c_seats" value="16"><b>16 мест</b><span class="vp" data-s="16"></span></label></div></div>
-        <div class="f "><label for="bk-c_date">Дата</label><input id="bk-c_date" name="c_date" type="date" required="" min="2026-12-16"></div>
+        <div class="f "><label for="bk-c_date">Дата</label><input id="bk-c_date" name="c_date" type="date" required="" min="2026-12-23"></div>
         <div class="f "><label for="bk-c_time">Время подачи</label><input id="bk-c_time" name="c_time" type="time" required=""></div>
         <div class="f wide"><label for="bk-c_pickup">Откуда (адрес или отель)</label><input id="bk-c_pickup" name="c_pickup" type="text" required="" maxlength="200" autocomplete="off"></div>
         <div class="f wide"><label for="bk-c_dropoff">Куда (адрес или отель)</label><input id="bk-c_dropoff" name="c_dropoff" type="text" required="" maxlength="200" autocomplete="off"></div>
@@ -72,7 +72,7 @@
       <fieldset class="bk-g" data-g="day" hidden="" disabled=""><legend class="vh">Однодневный тур</legend><div class="bk-grid">
         <div class="f wide"><label for="bk-d_tour">Тур</label><select id="bk-d_tour" name="d_tour" required=""><option value="">Выберите…</option><option value="da-nang-city-tour">Обзорный тур по Данангу</option><option value="hoi-an-city-tour">Тур в Хойан</option><option value="hue-city-tour">Тур в Хюэ</option><option value="ba-na-hills-tour-ghep">Ба На Хиллз, групповой тур</option><option value="nui-than-tai-tour">Горячие источники Нуйтханьтай, однодневный тур</option></select></div>
         <div class="f wide bk-pk" hidden=""><span class="lbl" id="bk-pk-l">Пакет</span><div class="bk-veh" role="radiogroup" aria-labelledby="bk-pk-l"><label><input type="radio" name="d_pk" value="premium" checked=""><b>Премиум</b><span>970,000₫</span></label><label><input type="radio" name="d_pk" value="standard"><b>Стандарт / Эконом</b><span>701,000₫ – 904,000₫</span></label></div></div>
-        <div class="f "><label for="bk-d_date">Дата</label><input id="bk-d_date" name="d_date" type="date" required="" min="2026-12-16"></div>
+        <div class="f "><label for="bk-d_date">Дата</label><input id="bk-d_date" name="d_date" type="date" required="" min="2026-12-23"></div>
         <div class="f "><label for="bk-d_time">Время подачи</label><input id="bk-d_time" name="d_time" type="time" required="" step="300" data-slug=""></div>
         <p class="note wide bk-shared" hidden="">Это групповой тур: время встречи и остановок — ваше пожелание. Расписание группы подтверждает оператор.</p>
         <div class="f wide bk-stays" data-p="d" data-slug=""></div>
@@ -85,7 +85,7 @@
       </div></fieldset>
       <fieldset class="bk-g" data-g="priv" hidden="" disabled=""><legend class="vh">Многодневный тур</legend><div class="bk-grid">
         <div class="f wide"><label for="bk-p_tour">Тур</label><select id="bk-p_tour" name="p_tour" required=""><option value="">Выберите…</option><option value="tour-rieng-2-ngay-1-dem">2 дня, 1 ночь</option><option value="tour-rieng-3-ngay-2-dem">3 дня, 2 ночи</option><option value="tour-rieng-4-ngay-3-dem-hue">4 дня, 3 ночи с Хюэ</option><option value="tour-rieng-4-ngay-3-dem-nui-than-tai">4 дня, 3 ночи с горячими источниками</option></select></div>
-        <div class="f "><label for="bk-p_date">Дата начала</label><input id="bk-p_date" name="p_date" type="date" required="" min="2026-12-16"></div>
+        <div class="f "><label for="bk-p_date">Дата начала</label><input id="bk-p_date" name="p_date" type="date" required="" min="2026-12-23"></div>
         <div class="f "><label for="bk-p_time">Время встречи каждый день</label><input id="bk-p_time" name="p_time" type="time" required="" step="300" value="08:00" data-slug=""></div>
         <div class="f wide bk-stays" data-p="p" data-slug=""></div>
         <div class="f "><label for="bk-p_adults">Взрослые</label><input id="bk-p_adults" name="p_adults" type="number" min="1" max="60" step="1" value="4" inputmode="numeric"></div>
@@ -97,8 +97,8 @@
       </div></fieldset>
       <fieldset class="bk-g" data-g="custom" hidden="" disabled=""><legend class="vh">Индивидуальная поездка</legend><div class="bk-grid">
         <div class="f wide"><label for="bk-x_kind">Тип поездки</label><select id="bk-x_kind" name="x_kind"><option value="honey">Медовый месяц (Our Love Story)</option><option value="multi">Многодневная индивидуальная поездка</option><option value="day">Индивидуальный день</option><option value="other">Другое</option></select></div>
-        <div class="f "><label for="bk-x_start">Дата начала</label><input id="bk-x_start" name="x_start" type="date" required="" min="2026-12-16"></div>
-        <div class="f "><label for="bk-x_end">Дата окончания</label><input id="bk-x_end" name="x_end" type="date" min="2026-12-16"></div>
+        <div class="f "><label for="bk-x_start">Дата начала</label><input id="bk-x_start" name="x_start" type="date" required="" min="2026-12-23"></div>
+        <div class="f "><label for="bk-x_end">Дата окончания</label><input id="bk-x_end" name="x_end" type="date" min="2026-12-23"></div>
         <div class="f "><label for="bk-x_adults">Взрослые</label><input id="bk-x_adults" name="x_adults" type="number" min="1" max="60" step="1" value="2" inputmode="numeric"></div>
         <div class="f "><label for="bk-x_children">Дети (детский тариф)</label><input id="bk-x_children" name="x_children" type="number" min="0" max="60" step="1" value="0" inputmode="numeric"></div>
         <fieldset class="f wide bk-places"><legend class="lbl">Что хотите посмотреть</legend><div><label><input type="checkbox" name="x_places" value="linhung"><span>Пагода Линь Ынг, Шонча</span></label><label><input type="checkbox" name="x_places" value="marble"><span>Мраморные горы</span></label><label><input type="checkbox" name="x_places" value="hanmarket"><span>Рынок Хан</span></label><label><input type="checkbox" name="x_places" value="dncity"><span>Достопримечательности Дананга</span></label><label><input type="checkbox" name="x_places" value="mykhe"><span>Пляж Микхе</span></label><label><input type="checkbox" name="x_places" value="hoian"><span>Старый город Хойан</span></label><label><input type="checkbox" name="x_places" value="thanhha"><span>Гончарная деревня Тханьха</span></label><label><input type="checkbox" name="x_places" value="baymau"><span>Кокосовый лес Баймау</span></label><label><input type="checkbox" name="x_places" value="bana"><span>Ба На Хиллз</span></label><label><input type="checkbox" name="x_places" value="thantai"><span>Горячие источники Нуйтханьтай</span></label><label><input type="checkbox" name="x_places" value="haivan"><span>Район Хайван</span></label><label><input type="checkbox" name="x_places" value="imperial"><span>Императорский город Хюэ</span></label><label><input type="checkbox" name="x_places" value="thienmu"><span>Пагода Тхьенму</span></label><label><input type="checkbox" name="x_places" value="khaidinh"><span>Гробница Кхайдинь</span></label></div></fieldset>
@@ -113,7 +113,7 @@
       <div class="f "><label for="bk-lang">Язык общения</label><select id="bk-lang" name="lang"><option value="en">English</option><option value="vi">Tiếng Việt</option><option value="zh">中文</option><option value="ru" selected="">Русский</option><option value="ko">한국어</option></select></div>
       <div class="f wide"><label for="bk-notes">Что ещё нам нужно знать?</label><textarea id="bk-notes" name="notes" rows="3" maxlength="1000"></textarea></div>
       <div class="f wide bk-hp" aria-hidden="true"><label for="bk-company">Company</label><input id="bk-company" name="company" type="text" tabindex="-1" autocomplete="off"></div>
-      <label class="bk-consent wide"><input type="checkbox" name="consent" required=""> <span>Я согласен(на), что Sơn Trà Tourist свяжется со мной по этому бронированию. <a href="/sontratourist/ru/privacy-policy/">Политика конфиденциальности</a></span></label>
+      <div class="bk-consent wide"><input type="checkbox" id="bk-consent" name="consent" required=""><div><label for="bk-consent">Я согласен(на), что Sơn Trà Tourist свяжется со мной по этому бронированию.</label> <a href="/sontratourist/ru/privacy-policy/" target="_blank" rel="noopener">Политика конфиденциальности</a></div></div>
     </div></fieldset>
     <div class="bk-send"><p class="bk-total-inline" aria-hidden="true"></p><button class="btn btn-gold" type="submit">Отправить заявку</button><p class="note">Цены взяты из прайс-листа Sơn Trà Tourist на 2026 год и подтверждаются перед поездкой. Онлайн-оплаты нет.</p></div>
   </form>
@@ -173,4 +173,5 @@
 <script src="/sontratourist/assets/site.js"></script>
 <script src="/sontratourist/assets/fx.js"></script>
 <script src="/sontratourist/assets/assistant.js" defer></script>
+<script src="/sontratourist/assets/helpers.js" defer></script>
 </body></html>

@@ -61,7 +61,7 @@
         <div class="f wide"><label for="bk-c_rate">Tuyến xe</label><select id="bk-c_rate" name="c_rate" required=""><option value="">Chọn…</option><optgroup label="1. Đón tiễn sân bay – ga tàu – khách sạn"><option value="airport">Ga/sân bay Đà Nẵng ↔ KS Đà Nẵng</option><option value="hoian1">Đà Nẵng → Hội An (1 chiều)</option><option value="hoian2">Đà Nẵng ↔ Hội An (2 chiều)</option><option value="hoiana">Đà Nẵng → Hoiana Resort</option><option value="vinpearl">Đà Nẵng → Vinpearl Nam Hội An</option></optgroup><optgroup label="2. Xe du lịch &amp; tham quan"><option value="bana1">Đà Nẵng → Bà Nà (1 chiều)</option><option value="bana2">Đà Nẵng ↔ Bà Nà (2 chiều)</option><option value="thantai">Đà Nẵng ↔ Núi Thần Tài (2 chiều)</option><option value="mikazuki">Đà Nẵng → Mikazuki (1 chiều)</option><option value="hue">Đà Nẵng → Huế City Tour</option><option value="myson">Đà Nẵng ↔ Mỹ Sơn (2 chiều)</option><option value="rental">Thuê xe riêng (100 km / 10 giờ)</option></optgroup><option value="other">Tuyến khác (báo giá)</option></select></div>
         <div class="f wide bk-other" hidden=""><label for="bk-c_other">Mô tả tuyến đường</label><input id="bk-c_other" name="c_other" type="text" maxlength="200"></div>
         <div class="f wide"><span class="lbl" id="bk-veh-l">Loại xe</span><div class="bk-veh" role="radiogroup" aria-labelledby="bk-veh-l"><label><input type="radio" name="c_seats" value="4" checked=""><b>Xe 4 chỗ</b><span class="vp" data-s="4"></span></label><label><input type="radio" name="c_seats" value="7"><b>Xe 7 chỗ</b><span class="vp" data-s="7"></span></label><label><input type="radio" name="c_seats" value="16"><b>Xe 16 chỗ</b><span class="vp" data-s="16"></span></label></div></div>
-        <div class="f "><label for="bk-c_date">Ngày đi</label><input id="bk-c_date" name="c_date" type="date" required="" min="2026-12-16"></div>
+        <div class="f "><label for="bk-c_date">Ngày đi</label><input id="bk-c_date" name="c_date" type="date" required="" min="2026-12-23"></div>
         <div class="f "><label for="bk-c_time">Giờ đón</label><input id="bk-c_time" name="c_time" type="time" required=""></div>
         <div class="f wide"><label for="bk-c_pickup">Điểm đón (địa chỉ hoặc khách sạn)</label><input id="bk-c_pickup" name="c_pickup" type="text" required="" maxlength="200" autocomplete="off"></div>
         <div class="f wide"><label for="bk-c_dropoff">Điểm đến (địa chỉ hoặc khách sạn)</label><input id="bk-c_dropoff" name="c_dropoff" type="text" required="" maxlength="200" autocomplete="off"></div>
@@ -72,7 +72,7 @@
       <fieldset class="bk-g" data-g="day" hidden="" disabled=""><legend class="vh">Tour trong ngày</legend><div class="bk-grid">
         <div class="f wide"><label for="bk-d_tour">Tour</label><select id="bk-d_tour" name="d_tour" required=""><option value="">Chọn…</option><option value="da-nang-city-tour">Tour thành phố Đà Nẵng</option><option value="hoi-an-city-tour">Tour Hội An</option><option value="hue-city-tour">Tour Huế</option><option value="ba-na-hills-tour-ghep">Bà Nà Hills, tour ghép</option><option value="nui-than-tai-tour">Núi Thần Tài – Tour trong ngày</option></select></div>
         <div class="f wide bk-pk" hidden=""><span class="lbl" id="bk-pk-l">Gói dịch vụ</span><div class="bk-veh" role="radiogroup" aria-labelledby="bk-pk-l"><label><input type="radio" name="d_pk" value="premium" checked=""><b>Gói cao cấp</b><span>970,000₫</span></label><label><input type="radio" name="d_pk" value="standard"><b>Gói tiêu chuẩn / tiết kiệm</b><span>701,000₫ – 904,000₫</span></label></div></div>
-        <div class="f "><label for="bk-d_date">Ngày đi</label><input id="bk-d_date" name="d_date" type="date" required="" min="2026-12-16"></div>
+        <div class="f "><label for="bk-d_date">Ngày đi</label><input id="bk-d_date" name="d_date" type="date" required="" min="2026-12-23"></div>
         <div class="f "><label for="bk-d_time">Giờ đón</label><input id="bk-d_time" name="d_time" type="time" required="" step="300" data-slug=""></div>
         <p class="note wide bk-shared" hidden="">Đây là tour ghép: giờ đón và thời gian tại mỗi điểm là yêu cầu của bạn. Lịch trình của đoàn do công ty xác nhận.</p>
         <div class="f wide bk-stays" data-p="d" data-slug=""></div>
@@ -85,7 +85,7 @@
       </div></fieldset>
       <fieldset class="bk-g" data-g="priv" hidden="" disabled=""><legend class="vh">Tour riêng nhiều ngày</legend><div class="bk-grid">
         <div class="f wide"><label for="bk-p_tour">Tour</label><select id="bk-p_tour" name="p_tour" required=""><option value="">Chọn…</option><option value="tour-rieng-2-ngay-1-dem">2 ngày 1 đêm</option><option value="tour-rieng-3-ngay-2-dem">3 ngày 2 đêm</option><option value="tour-rieng-4-ngay-3-dem-hue">4 ngày 3 đêm, Huế</option><option value="tour-rieng-4-ngay-3-dem-nui-than-tai">4 ngày 3 đêm, tắm khoáng nóng</option></select></div>
-        <div class="f "><label for="bk-p_date">Ngày bắt đầu</label><input id="bk-p_date" name="p_date" type="date" required="" min="2026-12-16"></div>
+        <div class="f "><label for="bk-p_date">Ngày bắt đầu</label><input id="bk-p_date" name="p_date" type="date" required="" min="2026-12-23"></div>
         <div class="f "><label for="bk-p_time">Giờ đón mỗi ngày</label><input id="bk-p_time" name="p_time" type="time" required="" step="300" value="08:00" data-slug=""></div>
         <div class="f wide bk-stays" data-p="p" data-slug=""></div>
         <div class="f "><label for="bk-p_adults">Người lớn</label><input id="bk-p_adults" name="p_adults" type="number" min="1" max="60" step="1" value="4" inputmode="numeric"></div>
@@ -97,8 +97,8 @@
       </div></fieldset>
       <fieldset class="bk-g" data-g="custom" hidden="" disabled=""><legend class="vh">Chuyến đi theo yêu cầu</legend><div class="bk-grid">
         <div class="f wide"><label for="bk-x_kind">Loại chuyến đi</label><select id="bk-x_kind" name="x_kind"><option value="honey">Honeymoon (Our Love Story)</option><option value="multi">Tour riêng nhiều ngày</option><option value="day">Một ngày tham quan riêng</option><option value="other">Yêu cầu khác</option></select></div>
-        <div class="f "><label for="bk-x_start">Ngày bắt đầu</label><input id="bk-x_start" name="x_start" type="date" required="" min="2026-12-16"></div>
-        <div class="f "><label for="bk-x_end">Ngày kết thúc</label><input id="bk-x_end" name="x_end" type="date" min="2026-12-16"></div>
+        <div class="f "><label for="bk-x_start">Ngày bắt đầu</label><input id="bk-x_start" name="x_start" type="date" required="" min="2026-12-23"></div>
+        <div class="f "><label for="bk-x_end">Ngày kết thúc</label><input id="bk-x_end" name="x_end" type="date" min="2026-12-23"></div>
         <div class="f "><label for="bk-x_adults">Người lớn</label><input id="bk-x_adults" name="x_adults" type="number" min="1" max="60" step="1" value="2" inputmode="numeric"></div>
         <div class="f "><label for="bk-x_children">Trẻ em (giá trẻ em)</label><input id="bk-x_children" name="x_children" type="number" min="0" max="60" step="1" value="0" inputmode="numeric"></div>
         <fieldset class="f wide bk-places"><legend class="lbl">Điểm bạn muốn đến</legend><div><label><input type="checkbox" name="x_places" value="linhung"><span>Chùa Linh Ứng, Sơn Trà</span></label><label><input type="checkbox" name="x_places" value="marble"><span>Ngũ Hành Sơn</span></label><label><input type="checkbox" name="x_places" value="hanmarket"><span>Chợ Hàn</span></label><label><input type="checkbox" name="x_places" value="dncity"><span>Điểm nổi bật Đà Nẵng</span></label><label><input type="checkbox" name="x_places" value="mykhe"><span>Biển Mỹ Khê</span></label><label><input type="checkbox" name="x_places" value="hoian"><span>Phố cổ Hội An</span></label><label><input type="checkbox" name="x_places" value="thanhha"><span>Làng gốm Thanh Hà</span></label><label><input type="checkbox" name="x_places" value="baymau"><span>Rừng dừa Bảy Mẫu</span></label><label><input type="checkbox" name="x_places" value="bana"><span>Bà Nà Hills</span></label><label><input type="checkbox" name="x_places" value="thantai"><span>Suối khoáng nóng Núi Thần Tài</span></label><label><input type="checkbox" name="x_places" value="haivan"><span>Khu vực Hải Vân</span></label><label><input type="checkbox" name="x_places" value="imperial"><span>Đại Nội Huế</span></label><label><input type="checkbox" name="x_places" value="thienmu"><span>Chùa Thiên Mụ</span></label><label><input type="checkbox" name="x_places" value="khaidinh"><span>Lăng Khải Định</span></label></div></fieldset>
@@ -113,7 +113,7 @@
       <div class="f "><label for="bk-lang">Ngôn ngữ liên hệ</label><select id="bk-lang" name="lang"><option value="en">English</option><option value="vi" selected="">Tiếng Việt</option><option value="zh">中文</option><option value="ru">Русский</option><option value="ko">한국어</option></select></div>
       <div class="f wide"><label for="bk-notes">Ghi chú thêm</label><textarea id="bk-notes" name="notes" rows="3" maxlength="1000"></textarea></div>
       <div class="f wide bk-hp" aria-hidden="true"><label for="bk-company">Company</label><input id="bk-company" name="company" type="text" tabindex="-1" autocomplete="off"></div>
-      <label class="bk-consent wide"><input type="checkbox" name="consent" required=""> <span>Tôi đồng ý để Sơn Trà Tourist liên hệ về yêu cầu đặt chỗ này. <a href="/sontratourist/vi/privacy-policy/">Chính sách bảo mật</a></span></label>
+      <div class="bk-consent wide"><input type="checkbox" id="bk-consent" name="consent" required=""><div><label for="bk-consent">Tôi đồng ý để Sơn Trà Tourist liên hệ về yêu cầu đặt chỗ này.</label> <a href="/sontratourist/vi/privacy-policy/" target="_blank" rel="noopener">Chính sách bảo mật</a></div></div>
     </div></fieldset>
     <div class="bk-send"><p class="bk-total-inline" aria-hidden="true"></p><button class="btn btn-gold" type="submit">Gửi yêu cầu đặt chỗ</button><p class="note">Giá lấy từ bảng giá 2026 của Sơn Trà Tourist và được công ty xác nhận trước chuyến đi. Không thanh toán trực tuyến.</p></div>
   </form>
@@ -173,4 +173,5 @@
 <script src="/sontratourist/assets/site.js"></script>
 <script src="/sontratourist/assets/fx.js"></script>
 <script src="/sontratourist/assets/assistant.js" defer></script>
+<script src="/sontratourist/assets/helpers.js" defer></script>
 </body></html>

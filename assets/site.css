@@ -806,3 +806,16 @@ footer p{font-weight:300}
 .as-f input{flex:1;min-width:0;font:16px var(--body);padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
 .as-send{background:var(--sea);color:var(--on-sea);border:0;border-radius:8px;padding:0 16px;font:600 .9rem var(--body);cursor:pointer}
 @media (max-width:540px){.as{bottom:76px}.as-p{height:min(540px,calc(100vh - 190px))}}
+
+/* ---- live fare + address suggestions ---- */
+.t-fare{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:-6px 0 16px;padding:10px 14px;background:var(--mist);border-left:3px solid var(--lantern);border-radius:4px;font-size:.88rem}
+.t-fare span{color:var(--muted)}.t-fare b{font:800 1.35rem var(--display);color:var(--ink)}.t-fare small{color:var(--muted)}
+.t-fare.off{border-left-color:var(--line)}
+.ac{position:absolute;left:0;right:0;top:100%;z-index:30;margin:4px 0 0;padding:4px;list-style:none;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:0 18px 40px #0003;max-height:280px;overflow:auto}
+.ac li{padding:9px 12px;border-radius:6px;cursor:pointer;display:flex;flex-direction:column;gap:1px}
+.ac li b{font-weight:600;font-size:.92rem}.ac li small{color:var(--muted);font-size:.78rem}
+.ac li:hover,.ac li[aria-selected="true"]{background:var(--mist)}
+/* privacy box: a bigger target, and the link sits apart from the checkbox label */
+.bk-consent{position:relative;z-index:2}
+.bk-consent input{width:24px;height:24px;margin-top:1px;cursor:pointer}
+.bk-consent label{cursor:pointer;flex:1}

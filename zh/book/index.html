@@ -61,7 +61,7 @@
         <div class="f wide"><label for="bk-c_rate">线路</label><select id="bk-c_rate" name="c_rate" required=""><option value="">请选择…</option><optgroup label="1. 机场、火车站及酒店接送"><option value="airport">岘港机场/火车站 ↔ 岘港酒店</option><option value="hoian1">岘港 → 会安（单程）</option><option value="hoian2">岘港 ↔ 会安（往返）</option><option value="hoiana">岘港 → Hoiana 度假村</option><option value="vinpearl">岘港 → 南会安珍珠（Vinpearl）</option></optgroup><optgroup label="2. 观光及旅游用车"><option value="bana1">岘港 → 巴拿山（单程）</option><option value="bana2">岘港 ↔ 巴拿山（往返）</option><option value="thantai">岘港 ↔ 神财山（往返）</option><option value="mikazuki">岘港 → Mikazuki（单程）</option><option value="hue">岘港 → 顺化一日游</option><option value="myson">岘港 ↔ 美山（往返）</option><option value="rental">私人包车（100 公里 / 10 小时）</option></optgroup><option value="other">其他线路（报价）</option></select></div>
         <div class="f wide bk-other" hidden=""><label for="bk-c_other">请描述线路</label><input id="bk-c_other" name="c_other" type="text" maxlength="200"></div>
         <div class="f wide"><span class="lbl" id="bk-veh-l">车型</span><div class="bk-veh" role="radiogroup" aria-labelledby="bk-veh-l"><label><input type="radio" name="c_seats" value="4" checked=""><b>4 座车</b><span class="vp" data-s="4"></span></label><label><input type="radio" name="c_seats" value="7"><b>7 座车</b><span class="vp" data-s="7"></span></label><label><input type="radio" name="c_seats" value="16"><b>16 座车</b><span class="vp" data-s="16"></span></label></div></div>
-        <div class="f "><label for="bk-c_date">日期</label><input id="bk-c_date" name="c_date" type="date" required="" min="2026-12-16"></div>
+        <div class="f "><label for="bk-c_date">日期</label><input id="bk-c_date" name="c_date" type="date" required="" min="2026-12-23"></div>
         <div class="f "><label for="bk-c_time">接送时间</label><input id="bk-c_time" name="c_time" type="time" required=""></div>
         <div class="f wide"><label for="bk-c_pickup">上车地点（地址或酒店）</label><input id="bk-c_pickup" name="c_pickup" type="text" required="" maxlength="200" autocomplete="off"></div>
         <div class="f wide"><label for="bk-c_dropoff">下车地点（地址或酒店）</label><input id="bk-c_dropoff" name="c_dropoff" type="text" required="" maxlength="200" autocomplete="off"></div>
@@ -72,7 +72,7 @@
       <fieldset class="bk-g" data-g="day" hidden="" disabled=""><legend class="vh">一日游</legend><div class="bk-grid">
         <div class="f wide"><label for="bk-d_tour">线路</label><select id="bk-d_tour" name="d_tour" required=""><option value="">请选择…</option><option value="da-nang-city-tour">岘港市区游</option><option value="hoi-an-city-tour">会安一日游</option><option value="hue-city-tour">顺化一日游</option><option value="ba-na-hills-tour-ghep">巴拿山拼团游</option><option value="nui-than-tai-tour">神财山温泉一日游</option></select></div>
         <div class="f wide bk-pk" hidden=""><span class="lbl" id="bk-pk-l">套餐</span><div class="bk-veh" role="radiogroup" aria-labelledby="bk-pk-l"><label><input type="radio" name="d_pk" value="premium" checked=""><b>高级套餐</b><span>970,000₫</span></label><label><input type="radio" name="d_pk" value="standard"><b>标准 / 经济套餐</b><span>701,000₫ – 904,000₫</span></label></div></div>
-        <div class="f "><label for="bk-d_date">日期</label><input id="bk-d_date" name="d_date" type="date" required="" min="2026-12-16"></div>
+        <div class="f "><label for="bk-d_date">日期</label><input id="bk-d_date" name="d_date" type="date" required="" min="2026-12-23"></div>
         <div class="f "><label for="bk-d_time">接送时间</label><input id="bk-d_time" name="d_time" type="time" required="" step="300" data-slug=""></div>
         <p class="note wide bk-shared" hidden="">这是拼团游：您的接送时间和停留时间为需求申请，团队行程由运营方确认。</p>
         <div class="f wide bk-stays" data-p="d" data-slug=""></div>
@@ -85,7 +85,7 @@
       </div></fieldset>
       <fieldset class="bk-g" data-g="priv" hidden="" disabled=""><legend class="vh">多日私人游</legend><div class="bk-grid">
         <div class="f wide"><label for="bk-p_tour">线路</label><select id="bk-p_tour" name="p_tour" required=""><option value="">请选择…</option><option value="tour-rieng-2-ngay-1-dem">2天1晚</option><option value="tour-rieng-3-ngay-2-dem">3天2晚</option><option value="tour-rieng-4-ngay-3-dem-hue">4天3晚顺化之旅</option><option value="tour-rieng-4-ngay-3-dem-nui-than-tai">4天3晚温泉之旅</option></select></div>
-        <div class="f "><label for="bk-p_date">开始日期</label><input id="bk-p_date" name="p_date" type="date" required="" min="2026-12-16"></div>
+        <div class="f "><label for="bk-p_date">开始日期</label><input id="bk-p_date" name="p_date" type="date" required="" min="2026-12-23"></div>
         <div class="f "><label for="bk-p_time">每日接送时间</label><input id="bk-p_time" name="p_time" type="time" required="" step="300" value="08:00" data-slug=""></div>
         <div class="f wide bk-stays" data-p="p" data-slug=""></div>
         <div class="f "><label for="bk-p_adults">成人</label><input id="bk-p_adults" name="p_adults" type="number" min="1" max="60" step="1" value="4" inputmode="numeric"></div>
@@ -97,8 +97,8 @@
       </div></fieldset>
       <fieldset class="bk-g" data-g="custom" hidden="" disabled=""><legend class="vh">定制行程</legend><div class="bk-grid">
         <div class="f wide"><label for="bk-x_kind">行程类型</label><select id="bk-x_kind" name="x_kind"><option value="honey">蜜月（Our Love Story）</option><option value="multi">多日私人游</option><option value="day">私人一日游</option><option value="other">其他需求</option></select></div>
-        <div class="f "><label for="bk-x_start">开始日期</label><input id="bk-x_start" name="x_start" type="date" required="" min="2026-12-16"></div>
-        <div class="f "><label for="bk-x_end">结束日期</label><input id="bk-x_end" name="x_end" type="date" min="2026-12-16"></div>
+        <div class="f "><label for="bk-x_start">开始日期</label><input id="bk-x_start" name="x_start" type="date" required="" min="2026-12-23"></div>
+        <div class="f "><label for="bk-x_end">结束日期</label><input id="bk-x_end" name="x_end" type="date" min="2026-12-23"></div>
         <div class="f "><label for="bk-x_adults">成人</label><input id="bk-x_adults" name="x_adults" type="number" min="1" max="60" step="1" value="2" inputmode="numeric"></div>
         <div class="f "><label for="bk-x_children">儿童（儿童价）</label><input id="bk-x_children" name="x_children" type="number" min="0" max="60" step="1" value="0" inputmode="numeric"></div>
         <fieldset class="f wide bk-places"><legend class="lbl">想去的地方</legend><div><label><input type="checkbox" name="x_places" value="linhung"><span>山茶半岛灵应寺</span></label><label><input type="checkbox" name="x_places" value="marble"><span>五行山</span></label><label><input type="checkbox" name="x_places" value="hanmarket"><span>韩市场</span></label><label><input type="checkbox" name="x_places" value="dncity"><span>岘港市区精华</span></label><label><input type="checkbox" name="x_places" value="mykhe"><span>美溪海滩</span></label><label><input type="checkbox" name="x_places" value="hoian"><span>会安古镇</span></label><label><input type="checkbox" name="x_places" value="thanhha"><span>清河陶瓷村</span></label><label><input type="checkbox" name="x_places" value="baymau"><span>七亩椰林</span></label><label><input type="checkbox" name="x_places" value="bana"><span>巴拿山</span></label><label><input type="checkbox" name="x_places" value="thantai"><span>神财山温泉</span></label><label><input type="checkbox" name="x_places" value="haivan"><span>海云一带</span></label><label><input type="checkbox" name="x_places" value="imperial"><span>顺化皇城</span></label><label><input type="checkbox" name="x_places" value="thienmu"><span>天姥寺</span></label><label><input type="checkbox" name="x_places" value="khaidinh"><span>启定陵</span></label></div></fieldset>
@@ -113,7 +113,7 @@
       <div class="f "><label for="bk-lang">联系语言</label><select id="bk-lang" name="lang"><option value="en">English</option><option value="vi">Tiếng Việt</option><option value="zh" selected="">中文</option><option value="ru">Русский</option><option value="ko">한국어</option></select></div>
       <div class="f wide"><label for="bk-notes">其他需要说明的事项</label><textarea id="bk-notes" name="notes" rows="3" maxlength="1000"></textarea></div>
       <div class="f wide bk-hp" aria-hidden="true"><label for="bk-company">Company</label><input id="bk-company" name="company" type="text" tabindex="-1" autocomplete="off"></div>
-      <label class="bk-consent wide"><input type="checkbox" name="consent" required=""> <span>我同意 Sơn Trà Tourist 就此预订与我联系。 <a href="/sontratourist/zh/privacy-policy/">隐私政策</a></span></label>
+      <div class="bk-consent wide"><input type="checkbox" id="bk-consent" name="consent" required=""><div><label for="bk-consent">我同意 Sơn Trà Tourist 就此预订与我联系。</label> <a href="/sontratourist/zh/privacy-policy/" target="_blank" rel="noopener">隐私政策</a></div></div>
     </div></fieldset>
     <div class="bk-send"><p class="bk-total-inline" aria-hidden="true"></p><button class="btn btn-gold" type="submit">提交预订请求</button><p class="note">价格来自 Sơn Trà Tourist 2026 年价目表，出发前由运营方确认。无需在线付款。</p></div>
   </form>
@@ -173,4 +173,5 @@
 <script src="/sontratourist/assets/site.js"></script>
 <script src="/sontratourist/assets/fx.js"></script>
 <script src="/sontratourist/assets/assistant.js" defer></script>
+<script src="/sontratourist/assets/helpers.js" defer></script>
 </body></html>

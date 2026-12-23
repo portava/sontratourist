@@ -467,7 +467,7 @@ function pageBook(){
       ${f("lang", "bk.lang", sel("lang", Object.keys(LANG_NAMES).map(l => `<option value="${l}"${l === current ? " selected" : ""}>${LANG_NAMES[l]}</option>`).join("")))}
       ${f("notes", "bk.notes", `<textarea id="bk-notes" name="notes" rows="3" maxlength="1000"></textarea>`, "wide")}
       <div class="f wide bk-hp" aria-hidden="true"><label for="bk-company">Company</label><input id="bk-company" name="company" type="text" tabindex="-1" autocomplete="off"></div>
-      <label class="bk-consent wide"><input type="checkbox" name="consent" required> <span>${tl("bk.consent")} <a href="${link("privacy")}">${tl("f.privacy")}</a></span></label>
+      <div class="bk-consent wide"><input type="checkbox" id="bk-consent" name="consent" required><div><label for="bk-consent">${tl("bk.consent")}</label> <a href="${link("privacy")}" target="_blank" rel="noopener">${tl("f.privacy")}</a></div></div>
     </div></fieldset>
     <div class="bk-send"><p class="bk-total-inline" aria-hidden="true"></p><button class="btn btn-gold" type="submit">${tl("bk.submit")}</button><p class="note">${tl("bk.sumNote")}</p></div>
   </form>

@@ -61,7 +61,7 @@
         <div class="f wide"><label for="bk-c_rate">노선</label><select id="bk-c_rate" name="c_rate" required=""><option value="">선택하세요…</option><optgroup label="1. 공항·기차역·호텔 이동"><option value="airport">다낭 공항/기차역 ↔ 다낭 호텔</option><option value="hoian1">다낭 → 호이안 (편도)</option><option value="hoian2">다낭 ↔ 호이안 (왕복)</option><option value="hoiana">다낭 → 호이아나 리조트</option><option value="vinpearl">다낭 → 빈펄 남호이안</option></optgroup><optgroup label="2. 관광 및 투어 차량"><option value="bana1">다낭 → 바나힐 (편도)</option><option value="bana2">다낭 ↔ 바나힐 (왕복)</option><option value="thantai">다낭 ↔ 누이탄타이 (왕복)</option><option value="mikazuki">다낭 → 미카즈키 (편도)</option><option value="hue">다낭 → 후에 시티 투어</option><option value="myson">다낭 ↔ 미선 (왕복)</option><option value="rental">전용 차량 대여 (100km / 10시간)</option></optgroup><option value="other">기타 노선 (견적)</option></select></div>
         <div class="f wide bk-other" hidden=""><label for="bk-c_other">노선을 적어 주세요</label><input id="bk-c_other" name="c_other" type="text" maxlength="200"></div>
         <div class="f wide"><span class="lbl" id="bk-veh-l">차량</span><div class="bk-veh" role="radiogroup" aria-labelledby="bk-veh-l"><label><input type="radio" name="c_seats" value="4" checked=""><b>4인승</b><span class="vp" data-s="4"></span></label><label><input type="radio" name="c_seats" value="7"><b>7인승</b><span class="vp" data-s="7"></span></label><label><input type="radio" name="c_seats" value="16"><b>16인승</b><span class="vp" data-s="16"></span></label></div></div>
-        <div class="f "><label for="bk-c_date">날짜</label><input id="bk-c_date" name="c_date" type="date" required="" min="2026-12-16"></div>
+        <div class="f "><label for="bk-c_date">날짜</label><input id="bk-c_date" name="c_date" type="date" required="" min="2026-12-23"></div>
         <div class="f "><label for="bk-c_time">픽업 시간</label><input id="bk-c_time" name="c_time" type="time" required=""></div>
         <div class="f wide"><label for="bk-c_pickup">픽업 장소 (주소 또는 호텔)</label><input id="bk-c_pickup" name="c_pickup" type="text" required="" maxlength="200" autocomplete="off"></div>
         <div class="f wide"><label for="bk-c_dropoff">도착 장소 (주소 또는 호텔)</label><input id="bk-c_dropoff" name="c_dropoff" type="text" required="" maxlength="200" autocomplete="off"></div>
@@ -72,7 +72,7 @@
       <fieldset class="bk-g" data-g="day" hidden="" disabled=""><legend class="vh">데이 투어</legend><div class="bk-grid">
         <div class="f wide"><label for="bk-d_tour">투어</label><select id="bk-d_tour" name="d_tour" required=""><option value="">선택하세요…</option><option value="da-nang-city-tour">다낭 시티 투어</option><option value="hoi-an-city-tour">호이안 투어</option><option value="hue-city-tour">후에 투어</option><option value="ba-na-hills-tour-ghep">바나힐 조인 투어</option><option value="nui-than-tai-tour">누이탄타이 온천 데이 투어</option></select></div>
         <div class="f wide bk-pk" hidden=""><span class="lbl" id="bk-pk-l">패키지</span><div class="bk-veh" role="radiogroup" aria-labelledby="bk-pk-l"><label><input type="radio" name="d_pk" value="premium" checked=""><b>프리미엄</b><span>970,000₫</span></label><label><input type="radio" name="d_pk" value="standard"><b>스탠다드 / 세이버</b><span>701,000₫ – 904,000₫</span></label></div></div>
-        <div class="f "><label for="bk-d_date">날짜</label><input id="bk-d_date" name="d_date" type="date" required="" min="2026-12-16"></div>
+        <div class="f "><label for="bk-d_date">날짜</label><input id="bk-d_date" name="d_date" type="date" required="" min="2026-12-23"></div>
         <div class="f "><label for="bk-d_time">픽업 시간</label><input id="bk-d_time" name="d_time" type="time" required="" step="300" data-slug=""></div>
         <p class="note wide bk-shared" hidden="">조인 투어입니다. 픽업 시간과 머무는 시간은 요청 사항이며, 단체 일정은 운영사가 확정합니다.</p>
         <div class="f wide bk-stays" data-p="d" data-slug=""></div>
@@ -85,7 +85,7 @@
       </div></fieldset>
       <fieldset class="bk-g" data-g="priv" hidden="" disabled=""><legend class="vh">다일 프라이빗 투어</legend><div class="bk-grid">
         <div class="f wide"><label for="bk-p_tour">투어</label><select id="bk-p_tour" name="p_tour" required=""><option value="">선택하세요…</option><option value="tour-rieng-2-ngay-1-dem">1박 2일</option><option value="tour-rieng-3-ngay-2-dem">2박 3일</option><option value="tour-rieng-4-ngay-3-dem-hue">3박 4일 후에 여행</option><option value="tour-rieng-4-ngay-3-dem-nui-than-tai">3박 4일 온천 여행</option></select></div>
-        <div class="f "><label for="bk-p_date">시작일</label><input id="bk-p_date" name="p_date" type="date" required="" min="2026-12-16"></div>
+        <div class="f "><label for="bk-p_date">시작일</label><input id="bk-p_date" name="p_date" type="date" required="" min="2026-12-23"></div>
         <div class="f "><label for="bk-p_time">매일 픽업 시간</label><input id="bk-p_time" name="p_time" type="time" required="" step="300" value="08:00" data-slug=""></div>
         <div class="f wide bk-stays" data-p="p" data-slug=""></div>
         <div class="f "><label for="bk-p_adults">성인</label><input id="bk-p_adults" name="p_adults" type="number" min="1" max="60" step="1" value="4" inputmode="numeric"></div>
@@ -97,8 +97,8 @@
       </div></fieldset>
       <fieldset class="bk-g" data-g="custom" hidden="" disabled=""><legend class="vh">맞춤 여행</legend><div class="bk-grid">
         <div class="f wide"><label for="bk-x_kind">여행 종류</label><select id="bk-x_kind" name="x_kind"><option value="honey">허니문 (Our Love Story)</option><option value="multi">다일 프라이빗 여행</option><option value="day">프라이빗 하루 여행</option><option value="other">기타</option></select></div>
-        <div class="f "><label for="bk-x_start">시작일</label><input id="bk-x_start" name="x_start" type="date" required="" min="2026-12-16"></div>
-        <div class="f "><label for="bk-x_end">종료일</label><input id="bk-x_end" name="x_end" type="date" min="2026-12-16"></div>
+        <div class="f "><label for="bk-x_start">시작일</label><input id="bk-x_start" name="x_start" type="date" required="" min="2026-12-23"></div>
+        <div class="f "><label for="bk-x_end">종료일</label><input id="bk-x_end" name="x_end" type="date" min="2026-12-23"></div>
         <div class="f "><label for="bk-x_adults">성인</label><input id="bk-x_adults" name="x_adults" type="number" min="1" max="60" step="1" value="2" inputmode="numeric"></div>
         <div class="f "><label for="bk-x_children">아동 (아동 요금)</label><input id="bk-x_children" name="x_children" type="number" min="0" max="60" step="1" value="0" inputmode="numeric"></div>
         <fieldset class="f wide bk-places"><legend class="lbl">가고 싶은 곳</legend><div><label><input type="checkbox" name="x_places" value="linhung"><span>선짜 린응사</span></label><label><input type="checkbox" name="x_places" value="marble"><span>오행산</span></label><label><input type="checkbox" name="x_places" value="hanmarket"><span>한시장</span></label><label><input type="checkbox" name="x_places" value="dncity"><span>다낭 시내 명소</span></label><label><input type="checkbox" name="x_places" value="mykhe"><span>미케 비치</span></label><label><input type="checkbox" name="x_places" value="hoian"><span>호이안 구시가지</span></label><label><input type="checkbox" name="x_places" value="thanhha"><span>탄하 도자기 마을</span></label><label><input type="checkbox" name="x_places" value="baymau"><span>바이머우 코코넛 숲</span></label><label><input type="checkbox" name="x_places" value="bana"><span>바나힐</span></label><label><input type="checkbox" name="x_places" value="thantai"><span>누이탄타이 온천</span></label><label><input type="checkbox" name="x_places" value="haivan"><span>하이반 지역</span></label><label><input type="checkbox" name="x_places" value="imperial"><span>후에 왕궁</span></label><label><input type="checkbox" name="x_places" value="thienmu"><span>티엔무 사원</span></label><label><input type="checkbox" name="x_places" value="khaidinh"><span>카이딘 황제릉</span></label></div></fieldset>
@@ -113,7 +113,7 @@
       <div class="f "><label for="bk-lang">연락 언어</label><select id="bk-lang" name="lang"><option value="en">English</option><option value="vi">Tiếng Việt</option><option value="zh">中文</option><option value="ru">Русский</option><option value="ko" selected="">한국어</option></select></div>
       <div class="f wide"><label for="bk-notes">추가 요청 사항</label><textarea id="bk-notes" name="notes" rows="3" maxlength="1000"></textarea></div>
       <div class="f wide bk-hp" aria-hidden="true"><label for="bk-company">Company</label><input id="bk-company" name="company" type="text" tabindex="-1" autocomplete="off"></div>
-      <label class="bk-consent wide"><input type="checkbox" name="consent" required=""> <span>이 예약과 관련해 Sơn Trà Tourist가 연락하는 데 동의합니다. <a href="/sontratourist/ko/privacy-policy/">개인정보 처리방침</a></span></label>
+      <div class="bk-consent wide"><input type="checkbox" id="bk-consent" name="consent" required=""><div><label for="bk-consent">이 예약과 관련해 Sơn Trà Tourist가 연락하는 데 동의합니다.</label> <a href="/sontratourist/ko/privacy-policy/" target="_blank" rel="noopener">개인정보 처리방침</a></div></div>
     </div></fieldset>
     <div class="bk-send"><p class="bk-total-inline" aria-hidden="true"></p><button class="btn btn-gold" type="submit">예약 요청 보내기</button><p class="note">가격은 Sơn Trà Tourist 2026년 요금표 기준이며 출발 전에 확정됩니다. 온라인 결제는 없습니다.</p></div>
   </form>
@@ -173,4 +173,5 @@
 <script src="/sontratourist/assets/site.js"></script>
 <script src="/sontratourist/assets/fx.js"></script>
 <script src="/sontratourist/assets/assistant.js" defer></script>
+<script src="/sontratourist/assets/helpers.js" defer></script>
 </body></html>
