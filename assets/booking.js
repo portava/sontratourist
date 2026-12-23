@@ -675,6 +675,19 @@ function pageBook(){
       list.unshift({ ref, type: type(), date: val(k === "x" ? "x_start" : k + "_date"), time: val(k + "_time"), name: val("name"), lang: val("lang") || current, wa: val("wa"), created: Date.now(), text: buildText(ref, "en", false) });
       store.set("stTrips", list.slice(0, 10));
     } catch(err){}
+    // send the booking to the live trip tracker (Supabase), if connected
+    try {
+      const be = window.ST_BACKEND || {};
+      if (be.url && be.anonKey){
+        const k = ({car:"c", day:"d", priv:"p", custom:"x"})[type()] || "c";
+        fetch(be.url.replace(/\/$/, "") + "/rest/v1/rpc/st_create_booking", {
+          method: "POST", keepalive: true,
+          headers: { "Content-Type": "application/json", apikey: be.anonKey, Authorization: "Bearer " + be.anonKey },
+          body: JSON.stringify({ p_ref: ref, p_type: type(), p_date: val(k === "x" ? "x_start" : k + "_date"), p_time: val(k + "_time"),
+            p_name: val("name"), p_email: val("email"), p_wa: val("wa"), p_lang: val("lang") || current, p_summary: buildText(ref, "en", false) })
+        }).catch(() => {});
+      }
+    } catch(err){}
     showDone(form, ref, status);
   });
 

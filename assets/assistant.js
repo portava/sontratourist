@@ -141,9 +141,18 @@
   }
   const local = () => { try { return JSON.parse(localStorage.getItem("stTrips") || "[]") || []; } catch(e){ return []; } };
 
+  /* live status from the Supabase tracker (see backend/supabase.sql); null if not connected or not found */
+  function liveTrip(ref){
+    const be = window.ST_BACKEND || {};
+    if (!be.url || !be.anonKey) return Promise.resolve(null);
+    return fetch(be.url.replace(/\/$/, "") + "/rest/v1/rpc/st_trip_status", {
+      method: "POST", headers: { "Content-Type": "application/json", apikey: be.anonKey, Authorization: "Bearer " + be.anonKey },
+      body: JSON.stringify({ p_ref: ref })
+    }).then(r => r.ok ? r.json() : null).catch(() => null);
+  }
   function tripCard(ref, rec, mine){
     const x = s(), row = (k, v) => v ? `<div><dt>${esc(x.f[k])}</dt><dd>${esc(v)}</dd></div>` : "";
-    let h = `<p><b>${esc(ref)}</b></p>`;
+    let h = `<p data-live="${esc(ref)}"><b>${esc(ref)}</b></p>`;
     if (rec){
       h += `<p class="as-st as-${esc(rec.status || "pending")}">${esc(x.st[rec.status] || x.st.pending)}</p><dl class="as-dl">` +
         row("pickup", rec.pickup) + row("driver", rec.driver) + row("phone", rec.phone) + row("vehicle", rec.vehicle) + row("note", rec.note) + "</dl>";
@@ -160,8 +169,9 @@
   }
   async function lookup(ref){
     ref = ref.toUpperCase();
-    const [tr] = await Promise.all([loadTrips()]);
-    const rec = tr[ref] && !ref.startsWith("_") ? tr[ref] : null;
+    const live = await liveTrip(ref);
+    const tr = live ? {} : await loadTrips();
+    const rec = live || (tr[ref] && !ref.startsWith("_") ? tr[ref] : null);
     const mine = local().find(t => t.ref === ref) || null;
     return rec || mine ? tripCard(ref, rec, mine) : `<p>${esc(s().notfound)}</p>` + humanBtn(`Hello, can you check my booking ${ref}?`);
   }
@@ -227,6 +237,14 @@
     try { w.innerHTML = await answer(q); } catch(e){ w.innerHTML = `<p>${esc(s().generic)}</p>` + humanBtn(); }
     log.scrollTop = log.scrollHeight;
   }
+  // keep a shown trip up to date while the panel is open
+  setInterval(() => {
+    if (!open || !log) return;
+    const nodes = log.querySelectorAll("[data-live]"); const last = nodes[nodes.length - 1];
+    if (!last) return;
+    const msg = last.closest(".as-m"), ref = last.dataset.live;
+    liveTrip(ref).then(rec => { if (rec && msg && msg.isConnected){ const h = tripCard(ref, rec, null); if (msg.innerHTML !== h){ msg.innerHTML = h; } } });
+  }, 30000);
   function labels(){
     const x = s();
     $(".as-fab span", root).textContent = x.open; $(".as-h b", root).textContent = x.title; $(".as-h small", root).textContent = x.sub;
